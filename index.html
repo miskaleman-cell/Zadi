@@ -745,18 +745,6 @@ input:focus,select:focus{border-color:var(--gold);}
 .age-detail{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:12px;}
 .age-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);}
 .age-row:last-child{border-bottom:none;}
-/* EXCHANGE */
-.ex-rate-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;}
-.ex-card{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;}
-.ex-name{font-size:0.85rem;color:var(--text2);font-weight:600;}
-.ex-val{font-size:1.1rem;font-weight:700;color:var(--gold);}
-.ex-sub{font-size:0.7rem;color:var(--text3);margin-top:2px;}
-.ex-convert{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:12px;}
-.convert-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;}
-.convert-row .form-group{flex:1;min-width:120px;margin-bottom:0;}
-.convert-results{margin-top:14px;}
-.convert-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);}
-.convert-item:last-child{border-bottom:none;}
 .gold-section{margin-top:16px;}
 .gold-title{font-size:0.9rem;font-weight:700;color:var(--gold2);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
 .gold-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
@@ -764,19 +752,8 @@ input:focus,select:focus{border-color:var(--gold);}
 .gold-item-name{font-size:0.75rem;color:var(--text3);margin-bottom:6px;}
 .gold-item-price{font-size:0.95rem;font-weight:700;color:var(--gold);}
 .gold-item-try{font-size:0.72rem;color:var(--text3);margin-top:2px;}
-.live-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(76,175,114,0.15);border:1px solid var(--green3);color:var(--green);padding:3px 10px;border-radius:20px;font-size:0.72rem;margin-bottom:14px;}
-.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite;}
-.btn-refresh{display:inline-flex;align-items:center;gap:5px;background:var(--card2);border:1px solid var(--border);color:var(--gold);padding:4px 12px;border-radius:20px;font-size:0.72rem;font-family:var(--font-ar);cursor:pointer;transition:all 0.2s;margin-bottom:14px;margin-inline-start:8px;}
-.btn-refresh:hover{border-color:var(--gold);background:rgba(201,168,76,0.1);}
-.btn-refresh:disabled{opacity:0.6;cursor:default;}
-.btn-refresh .refresh-icon{display:inline-block;transition:transform 0.5s;}
-.btn-refresh.spinning .refresh-icon{animation:spin 0.8s linear infinite;}
+.review-badge{margin:0 0 12px;padding:8px 12px;border-radius:10px;border:1px solid rgba(230,160,40,0.45);background:rgba(230,160,40,0.12);color:var(--text);font-size:0.78rem;line-height:1.7;}
 @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-.btn-safir{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--gold);color:var(--gold2);padding:11px;border-radius:12px;font-size:0.88rem;font-weight:700;font-family:var(--font-ar);cursor:pointer;margin-top:12px;transition:all 0.2s;flex-wrap:wrap;}
-.btn-safir:hover{background:rgba(201,168,76,0.12);}
-.btn-safir:active{transform:scale(0.98);}
-.btn-safir.spinning #safir-icon{animation:spin 0.8s linear infinite;}
-.btn-safir.spinning #sarraf-icon{animation:spin 0.8s linear infinite;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
 /* REMINDERS */
 .reminder-form{margin-bottom:16px;}
@@ -853,6 +830,13 @@ input:focus,select:focus{border-color:var(--gold);}
 .fab-card .fab-text{font-size:1rem;font-weight:700;line-height:2;color:var(--text);margin:4px 0 9px}
 .fab-card .fab-detail{font-size:.8rem;color:var(--text2);margin-top:5px}
 .fab-card a{color:var(--gold2);text-decoration:underline}
+/* 2.0.61: أوقات الصلاة تُحسب بتوقيت الموقع أثناء السفر */
+/* 2.0.60: حقل سعر الليرة السورية اليدوي + نزيب افتراضي بعد 2026 + علامة «لم يكتمل تخريجه» */
+/* 2.0.59: تنبيه اختلاف ساعة الجهاز عن توقيت موقع الصلاة */
+/* 2.0.58: إصلاح حقل بحث السور المنكمش + أهداف لمس لا تقل عن 36px */
+.q-search-input{min-width:0;flex:1 1 50%;}
+.q-juz-sel{flex:0 1 44%;min-width:0;max-width:44%;}
+.q-va-btn,.lang-btn,.tasbih-opt,.lang-btns button,#btn-detect-loc,button[onclick*="playAudio("],button[onclick*="adjustHijri("]{min-height:36px;min-width:36px;}
 </style>
 </head>
 <body>
@@ -929,7 +913,6 @@ input:focus,select:focus{border-color:var(--gold);}
     <button class="nav-btn" onclick="showPage('infobank')" data-page="infobank">💡 بنك المعلومات</button>
     <button class="nav-btn" onclick="showPage('quiz')" data-page="quiz">🏆 مسابقة إسلامية</button>
     <button class="nav-btn" onclick="showPage('events')" data-page="events">🌙 <span class="nav-label" data-key="nav_events">المناسبات</span></button>
-    <button class="nav-btn" onclick="showPage('exchange')" data-page="exchange">💱 سعر الصرف</button>
     <button class="nav-btn" onclick="showPage('age')" data-page="age">🎂 حاسبة العمر</button>
     <button class="nav-btn" onclick="showPage('reminders')" data-page="reminders">🔔 التذكيرات</button>
     <button class="nav-btn" onclick="showPage('about')" data-page="about">ℹ️ <span class="nav-label" data-key="nav_about">حول</span></button>
@@ -973,7 +956,6 @@ input:focus,select:focus{border-color:var(--gold);}
       <button class="more-item" onclick="showPage('zakat');closeMoreSheet()"><span class="more-item-icon">💰</span><span class="more-item-label">الزكاة</span></button>
       <button class="more-item" onclick="showPage('khatma');closeMoreSheet()"><span class="more-item-icon">📖</span><span class="more-item-label">ختمة القرآن</span></button>
       <button class="more-item" onclick="showPage('events');closeMoreSheet()"><span class="more-item-icon">🌙</span><span class="more-item-label">المناسبات</span></button>
-      <button class="more-item" onclick="showPage('exchange');closeMoreSheet()"><span class="more-item-icon">💱</span><span class="more-item-label">سعر الصرف</span></button>
       <button class="more-item" onclick="showPage('age');closeMoreSheet()"><span class="more-item-icon">🎂</span><span class="more-item-label">حاسبة العمر</span></button>
       <button class="more-item" onclick="showPage('reminders');closeMoreSheet()"><span class="more-item-icon">🔔</span><span class="more-item-label">التذكيرات</span></button>
       <button class="more-item" onclick="showPage('about');closeMoreSheet()"><span class="more-item-icon">ℹ️</span><span class="more-item-label">حول التطبيق</span></button>
@@ -1218,6 +1200,7 @@ input:focus,select:focus{border-color:var(--gold);}
       <div class="countdown-time" id="prayer-countdown">--:--:--</div>
     </div>
     <div class="prayer-list" id="prayer-list"></div>
+    <div id="prayer-tz-warn" role="status" style="display:none;font-size:0.76rem;line-height:1.7;text-align:center;margin-top:12px;padding:8px 10px;border-radius:10px;background:rgba(230,160,40,0.14);color:var(--text);"></div>
     <div style="font-size:0.72rem;color:var(--text3);text-align:center;margin-top:12px;" id="prayer-source-note">
       * الأوقات محسوبة لمدينة نزيب - غازي عنتاب
     </div>
@@ -1993,78 +1976,6 @@ input:focus,select:focus{border-color:var(--gold);}
   </div>
 </div>
 
-<!-- ========== EXCHANGE RATE PAGE ========== -->
-<div id="page-exchange" class="page">
-  <div class="card">
-    <div class="card-title">💱 أسعار الصرف المباشرة</div>
-    <div class="live-badge"><span class="live-dot"></span> <span id="rate-source-label">أسعار تقريبية</span></div>
-    <button class="btn-refresh" id="btn-refresh-exchange" onclick="manualRefreshExchange()"><span class="refresh-icon">🔄</span> تحديث فوري</button>
-    <div id="ex-last-update" style="font-size:0.72rem;color:var(--text3);margin-bottom:10px;">جاري التحديث...</div>
-
-    <div class="form-group">
-      <label>العملة المحلية (الأساس)</label>
-      <select id="ex-base-currency" onchange="setExchangeBase()">
-        <option value="try" selected>🇹🇷 ليرة تركية (TRY)</option>
-        <option value="usd">🇺🇸 دولار أمريكي (USD)</option>
-        <option value="eur">🇪🇺 يورو (EUR)</option>
-        <option value="sar">🇸🇦 ريال سعودي (SAR)</option>
-        <option value="syp">🇸🇾 ليرة سورية (SYP)</option>
-      </select>
-    </div>
-
-    <div class="ex-rate-grid" id="ex-rate-grid">
-      <!-- تُبنى ديناميكياً بحسب العملة المحلية المختارة -->
-    </div>
-
-    <button class="btn-safir" id="btn-sarraf" onclick="openSarraf()">
-      <span class="refresh-icon" id="sarraf-icon">🏦</span>
-      <span>الصراف</span>
-      <span style="font-size:0.68rem;color:var(--text3);font-weight:400;" id="sarraf-sub">الأسعار المحلية</span>
-    </button>
-
-    <button class="btn-safir" id="btn-safir-gold" onclick="openSafirGold()">
-      <span class="refresh-icon" id="safir-icon">🏪</span>
-      <span>الصائغ</span>
-      <span style="font-size:0.68rem;color:var(--text3);font-weight:400;" id="safir-sub">الأسعار المحلية</span>
-    </button>
-
-    <!-- CONVERTER -->
-    <div class="ex-convert">
-      <div class="card-title" style="margin-bottom:12px;">🔄 محوّل العملات</div>
-      <div class="convert-row">
-        <div class="form-group">
-          <label>المبلغ</label>
-          <input type="number" id="ex-amount" placeholder="0" oninput="convertCurrency()">
-        </div>
-        <div class="form-group">
-          <label>من عملة</label>
-          <select id="ex-from" onchange="convertCurrency()">
-            <option value="try">🇹🇷 ليرة تركية</option>
-            <option value="usd">🇺🇸 دولار أمريكي</option>
-            <option value="eur">🇪🇺 يورو</option>
-            <option value="sar">🇸🇦 ريال سعودي</option>
-            <option value="syp">🇸🇾 ليرة سورية</option>
-          </select>
-        </div>
-      </div>
-      <div class="convert-results" id="convert-results" style="display:none;">
-        <div class="convert-item" id="cv-row-try"><span style="color:var(--text3)">🇹🇷 ليرة تركية</span><span class="result-value" id="cv-try">--</span></div>
-        <div class="convert-item" id="cv-row-usd"><span style="color:var(--text3)">🇺🇸 دولار أمريكي</span><span class="result-value" id="cv-usd">--</span></div>
-        <div class="convert-item" id="cv-row-eur"><span style="color:var(--text3)">🇪🇺 يورو</span><span class="result-value" id="cv-eur">--</span></div>
-        <div class="convert-item" id="cv-row-sar"><span style="color:var(--text3)">🇸🇦 ريال سعودي</span><span class="result-value" id="cv-sar">--</span></div>
-        <div class="convert-item" id="cv-row-syp"><span style="color:var(--text3)">🇸🇾 ليرة سورية</span><span class="result-value" id="cv-syp">--</span></div>
-      </div>
-    </div>
-
-    <!-- SYP PRICE LIST -->
-    <div class="ex-convert">
-      <div class="card-title" style="margin-bottom:12px;">🇸🇾 أسعار الليرة السورية</div>
-      <div id="syp-price-list"></div>
-    </div>
-
-  </div>
-</div>
-
 </div>
 </div>
 
@@ -2157,7 +2068,7 @@ input:focus,select:focus{border-color:var(--gold);}
     <div style="font-size:3rem;">☽</div>
     <div class="about-logo">زادي</div>
     <div class="about-tagline" data-key="about_tag">رفيقك الإسلامي اليومي — أذكار، صلاة، زكاة، وأكثر</div>
-    <div class="about-version">النسخة 2.0.55</div>
+    <div class="about-version">النسخة 2.0.65</div>
   </div>
   <div class="card">
     <div class="card-title" data-key="features">مميزات التطبيق</div>
@@ -2170,7 +2081,6 @@ input:focus,select:focus{border-color:var(--gold);}
       <div class="feature-card"><div class="feature-icon">📖</div><div class="feature-name" data-key="f5">ختمة القرآن</div></div>
       <div class="feature-card"><div class="feature-icon">🧭</div><div class="feature-name" data-key="f6">اتجاه القبلة</div></div>
 
-      <div class="feature-card"><div class="feature-icon">💱</div><div class="feature-name">سعر الصرف المباشر</div></div>
       <div class="feature-card"><div class="feature-icon">🥇</div><div class="feature-name">أسعار الذهب</div></div>
       <div class="feature-card"><div class="feature-icon">🔔</div><div class="feature-name">التذكيرات والمواعيد</div></div>
       <div class="feature-card"><div class="feature-icon">🎂</div><div class="feature-name">حاسبة العمر</div></div>
@@ -2261,6 +2171,18 @@ input:focus,select:focus{border-color:var(--gold);}
       </div>
     </div>
 
+    <!-- AI -->
+    <div style="margin-bottom:20px;">
+      <button onclick="showApiKeyModal()" style="width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;font-family:var(--font-ar);font-size:0.92rem;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:12px;transition:all 0.2s;">
+        <span style="font-size:1.3rem;">🔑</span>
+        <div style="flex:1;text-align:right;">
+          <div style="font-weight:700;">مفتاح API</div>
+          <div id="settings-ai-provider-sub" style="font-size:0.75rem;color:var(--text3);margin-top:2px;">إدارة مفاتيح Claude أو Gemini</div>
+        </div>
+        <span style="color:var(--text3);font-size:0.9rem;">◁</span>
+      </button>
+    </div>
+
     <!-- Vibration -->
     <div style="margin-bottom:20px;">
       <div style="font-size:0.85rem;color:var(--gold2);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;">📳 الاهتزاز</div>
@@ -2312,6 +2234,72 @@ input:focus,select:focus{border-color:var(--gold);}
 </main>
 
 <script>
+// ===== SAFE STORAGE HELPERS (2.0.54) =====
+// قراءة آمنة من localStorage: القيمة التالفة أو غير المتوقعة لا توقف تنفيذ السكربت، بل تُستبدل بقيمة افتراضية.
+function safeLSParse(key, fallback, validate){
+  try{
+    const raw = localStorage.getItem(key);
+    if(raw === null || raw === undefined) return fallback;
+    const v = JSON.parse(raw);
+    if(validate && !validate(v)) return fallback;
+    return v;
+  }catch(e){ return fallback; }
+}
+function safeLSGet(key){
+  try{ return localStorage.getItem(key); }catch(e){ return null; }
+}
+// ذاكرة التنزيل المؤقتة (نصوص القرآن والتفسير) يمكن إعادة تنزيلها، أما بيانات المستخدم فلا؛
+// لذلك عند امتلاء التخزين نحذف من الذاكرة المؤقتة لنفسح المجال لبيانات المستخدم.
+const LS_CACHE_PREFIXES = ['zadi_q_page_','zadi_tafsir_muyassar_v2_','zadi_q_surah_'];
+function lsEvictCaches(){
+  try{
+    for(const pre of LS_CACHE_PREFIXES){
+      const keys = [];
+      for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.indexOf(pre)===0) keys.push(k); }
+      if(keys.length){ keys.slice(0,10).forEach(k=>localStorage.removeItem(k)); return true; }
+    }
+  }catch(e){}
+  return false;
+}
+// كتابة بيانات المستخدم: تُرجع true عند النجاح. عند امتلاء التخزين تُفرَّغ الذاكرة المؤقتة وتُعاد المحاولة.
+function safeLSSet(key, val){
+  try{ localStorage.setItem(key, val); return true; }catch(e){}
+  for(let n=0; n<80; n++){
+    if(!lsEvictCaches()) break;
+    try{ localStorage.setItem(key, val); return true; }catch(e){}
+  }
+  return false;
+}
+// كتابة الذاكرة المؤقتة: لا تحذف شيئاً ولا ترمي استثناءً.
+function lsCacheSet(key, val){
+  try{ localStorage.setItem(key, val); return true; }catch(e){ return false; }
+}
+function escHtml(v){
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+// fetch بمهلة: الشبكة البطيئة لا تترك الشاشة في «جاري التحميل» إلى الأبد
+function fetchWithTimeout(url, ms){
+  ms = ms || 15000;
+  if(typeof AbortController === 'undefined') return fetch(url);
+  const ctl = new AbortController();
+  const t = setTimeout(()=>ctl.abort(), ms);
+  return fetch(url, {signal: ctl.signal}).finally(()=>clearTimeout(t));
+}
+const isIntIn = (v,a,b) => Number.isInteger(v) && v>=a && v<=b;
+const validPointer = v => v === null || (isPlainObj(v) && isIntIn(v.surahId,1,114) && Number.isInteger(v.verseNum) && v.verseNum>=1 && typeof v.surahName === 'string');
+function sanitizeBookmarks(o){
+  const out = {};
+  if(!isPlainObj(o)) return out;
+  Object.keys(o).forEach(k=>{
+    const e = o[k];
+    if(/^\d+:\d+$/.test(k) && isPlainObj(e) && isIntIn(e.surahId,1,114) && Number.isInteger(e.verseNum) && e.verseNum>=1 && typeof e.surahName==='string') out[k] = e;
+  });
+  return out;
+}
+const isPlainObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const isObjOrNull = v => v === null || isPlainObj(v);
+const isArr = v => Array.isArray(v);
+
 // ==================== I18N ====================
 const LANG = {
   ar: {
@@ -2372,6 +2360,33 @@ const LANG = {
     about_desc:'Zadi is your daily Islamic companion app.\nWorks offline — all data saved on your device',
   }
 };
+// أقسام لم يكتمل تخريجها ومراجعتها الشرعية بعد: تظهر عليها علامة تنبيه (للإزالة: احذف مفتاح القسم بعد مراجعته)
+const REVIEW_PENDING = {
+  hisn:'hisn', quiz:'quiz', books:'books',
+  seerah:'seerah', seerahstories:'seerahstories', prophets:'prophets', sahaba:'sahaba'
+};
+const REVIEW_MSG = {
+  ar:'ℹ️ لم يكتمل تخريج هذا القسم ومراجعته الشرعية بعد. يُرجى التثبت من النصوص والأحكام من مصادرها المعتمدة قبل الاعتماد عليها.',
+  en:'ℹ️ This section has not yet completed hadith-source verification and scholarly review. Please verify texts and rulings against reliable sources before relying on them.',
+  tr:'ℹ️ Bu bölümün kaynak tahrici ve ilmî incelemesi henüz tamamlanmadı. Güvenmeden önce metinleri ve hükümleri güvenilir kaynaklardan doğrulayın.'
+};
+function refreshReviewBadges(){
+  try {
+    Object.keys(REVIEW_PENDING).forEach(k => {
+      const page = document.getElementById('page-'+k);
+      if(!page) return;
+      let b = page.querySelector(':scope > .review-badge');
+      if(!b){
+        b = document.createElement('div');
+        b.className = 'review-badge';
+        b.setAttribute('role','note');
+        page.insertBefore(b, page.firstChild);
+      }
+      b.textContent = REVIEW_MSG[currentLang] || REVIEW_MSG.ar;
+    });
+  } catch(e){}
+}
+window.addEventListener('DOMContentLoaded', refreshReviewBadges);
 let currentLang = 'ar';
 function setLang(l,btn){
   currentLang=l;
@@ -2383,6 +2398,7 @@ function setLang(l,btn){
   });
   document.documentElement.lang=l;
   document.documentElement.dir=l==='en'||l==='tr'?'ltr':'rtl';
+  refreshReviewBadges();
 }
 
 // ==================== PAGES ====================
@@ -2427,7 +2443,6 @@ function showPage(name){
   document.getElementById('top-nav').style.display = isQuran ? 'none' : '';
   if(name==='prayer'){ startPrayer(); renderCalendar(); }
   if(name==='events') renderEvents();
-  if(name==='exchange') fetchExchangeRates();
   if(name==='zakat'){ refreshZakatGoldPrice(); fetchExchangeRates().then(()=>refreshZakatGoldPrice()); }
   if(name==='khatma') loadKhatma();
   if(name==='reminders') renderReminders();
@@ -2444,7 +2459,7 @@ function showPage(name){
   if(name==='infobank') loadInfobank();
   if(name==='quiz') loadQuizPage();
   if(name==='books') loadBooksPage();
-  if(name==='settings'){ initVibrationSettingsUI(); initAppFontSettingsUI(); }
+  if(name==='settings'){ updateSettingsAIProviderLabel(); initVibrationSettingsUI(); initAppFontSettingsUI(); }
   // Scroll top
   window.scrollTo(0,0);
 }
@@ -2453,11 +2468,12 @@ function showPage(name){
 let qData = null;        // Full quran data (loaded from API / cache)
 let qSurahs = [];        // Surah metadata
 let qCurrentSurah = 0;  // 1-based index
-let qBookmarks = JSON.parse(localStorage.getItem('zadi_q_bookmarks')||'{}');
-let qLastRead = JSON.parse(localStorage.getItem('zadi_q_lastread')||'null');
-let qWaypoint = JSON.parse(localStorage.getItem('zadi_q_waypoint')||'null');
-let qFontSize = parseFloat(localStorage.getItem('zadi_q_fontsize')||'1.6');
-let qLineH = parseFloat(localStorage.getItem('zadi_q_lineh')||'2.6');
+let qBookmarks = sanitizeBookmarks(safeLSParse('zadi_q_bookmarks', {}, isPlainObj));
+let qLastRead = safeLSParse('zadi_q_lastread', null, validPointer);
+let qWaypoint = safeLSParse('zadi_q_waypoint', null, validPointer);
+let qFontSize = parseFloat(safeLSGet('zadi_q_fontsize')||'1.6'); if(!Number.isFinite(qFontSize)) qFontSize = 1.6;
+let qLineH = parseFloat(safeLSGet('zadi_q_lineh')||'2.6'); if(!Number.isFinite(qLineH)) qLineH = 2.6;
+qFontSize = Math.min(3.5, Math.max(1, qFontSize)); qLineH = Math.min(4.5, Math.max(1.5, qLineH));
 let qSurahRequestToken = 0;
 let qPageRequestToken = 0;
 let tafsirRequestToken = 0;
@@ -2582,7 +2598,7 @@ const SURAH_META = [
 
 function initQuranPage() {
   // تهيئة وضع العرض
-  qViewMode = localStorage.getItem('zadi_q_view_mode') || 'verse';
+  qViewMode = safeLSGet('zadi_q_view_mode') === 'page' ? 'page' : 'verse';
   const vBtn = document.getElementById('qmode-btn-verse');
   const pBtn = document.getElementById('qmode-btn-page');
   if(vBtn) vBtn.classList.toggle('active', qViewMode === 'verse');
@@ -2651,7 +2667,7 @@ async function fetchSurahText(surahId) {
   if(!meta || meta.id !== surahId) return null;
   const cacheKey = `zadi_q_surah_${surahId}`;
   try {
-    const cached = localStorage.getItem(cacheKey);
+    const cached = safeLSGet(cacheKey);
     if(cached) {
       const parsed = JSON.parse(cached);
       if(Array.isArray(parsed) && parsed.length === meta.v && parsed.every(v => typeof v === 'string' && v.length)) return parsed;
@@ -2659,13 +2675,13 @@ async function fetchSurahText(surahId) {
     }
   } catch(e) { try { localStorage.removeItem(cacheKey); } catch(_) {} }
   try {
-    const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/quran-uthmani`);
+    const res = await fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${surahId}/quran-uthmani`);
     if(!res.ok) throw new Error('Quran API HTTP error');
     const data = await res.json();
     if(data.code === 200 && data.data && data.data.number === surahId && Array.isArray(data.data.ayahs)) {
-      const verses = data.data.ayahs.map(a=>a.text);
+      const verses = data.data.ayahs.map(a=>a && a.text);
       if(verses.length !== meta.v || verses.some(v => typeof v !== 'string' || !v.length)) return null;
-      try { localStorage.setItem(cacheKey, JSON.stringify(verses)); } catch(e) {}
+      lsCacheSet(cacheKey, JSON.stringify(verses));
       return verses;
     }
   } catch(e) {}
@@ -2715,9 +2731,10 @@ async function openSurah(id, startVerse) {
   const verses = await fetchSurahText(id);
   if(requestToken !== qSurahRequestToken) return;
   if(!verses) {
-    wrap.innerHTML = '<div class="q-loading" style="color:#e57373;">⚠ تعذّر تحميل السورة. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.</div>';
+    wrap.innerHTML = `<div class="q-loading" style="color:#e57373;">⚠ تعذّر تحميل السورة. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.<br><button class="q-va-btn" style="margin-top:12px;" onclick="openSurah(${id}${startVerse?','+startVerse:''})">↻ إعادة المحاولة</button></div>`;
     return;
   }
+  qShownVerses = { id, verses };
 
   // Render verses
   wrap.innerHTML = verses.map((v,i) => {
@@ -2725,10 +2742,10 @@ async function openSurah(id, startVerse) {
     const bkKey = `${id}:${vNum}`;
     const isBk = qBookmarks[bkKey];
     return `<div class="q-verse" id="qv-${vNum}">
-      <div class="q-verse-text">${v} <span class="q-verse-num">${toArabicNum(vNum)}</span></div>
+      <div class="q-verse-text">${escHtml(v)} <span class="q-verse-num">${toArabicNum(vNum)}</span></div>
       <div class="q-verse-actions">
         <button class="q-va-btn" onclick="toggleVerseBookmark(${id},${vNum},this)">${isBk?'🔖':'☆'} ${isBk?'محفوظة':'حفظ'}</button>
-        <button class="q-va-btn" onclick="copyVerse(${id},${vNum},'${v.replace(/'/g,"\\'")}')">نسخ</button>
+        <button class="q-va-btn" onclick="copyVerse(${id},${vNum})">نسخ</button>
         <button class="q-va-btn" onclick="saveWaypoint(${id},${vNum})">🔖 حفظ نقطة الوصول</button>
         <button class="q-va-btn" onclick="playVerseAudio(${id},${vNum})" title="استمع للآية">🔊</button>
         <button class="q-va-btn tafsir-btn" onclick="showTafsir(${id},${vNum})">📖 تفسير</button>
@@ -2765,12 +2782,12 @@ function prevSurah() { if(qCurrentSurah>1) openSurah(qCurrentSurah-1); }
 function nextSurah() { if(qCurrentSurah<114) openSurah(qCurrentSurah+1); }
 
 // ==================== وضع الصفحة الكاملة ====================
-let qViewMode = localStorage.getItem('zadi_q_view_mode') || 'verse'; // 'verse' | 'page'
+let qViewMode = safeLSGet('zadi_q_view_mode') === 'page' ? 'page' : 'verse'; // 'verse' | 'page'
 let qCurrentPage = 1; // الصفحة الحالية (1-604)
 
 function setQuranViewMode(mode) {
   qViewMode = mode;
-  localStorage.setItem('zadi_q_view_mode', mode);
+  safeLSSet('zadi_q_view_mode', mode);
   // تحديث أزرار الإعدادات
   document.getElementById('qmode-btn-verse')?.classList.toggle('active', mode === 'verse');
   document.getElementById('qmode-btn-page')?.classList.toggle('active', mode === 'page');
@@ -2820,7 +2837,7 @@ async function fetchPageVerses(pageNum) {
   if(!Number.isInteger(pageNum) || pageNum < 1 || pageNum > 604) return null;
   const cacheKey = `zadi_q_page_${pageNum}`;
   try {
-    const cached = localStorage.getItem(cacheKey);
+    const cached = safeLSGet(cacheKey);
     if(cached) {
       const parsed = JSON.parse(cached);
       if(Array.isArray(parsed) && parsed.length && parsed.every(a => Number.isInteger(a.surah) && a.surah >= 1 && a.surah <= 114 && Number.isInteger(a.number) && a.page === pageNum && typeof a.text === 'string' && a.text.length)) return parsed;
@@ -2828,16 +2845,16 @@ async function fetchPageVerses(pageNum) {
     }
   } catch(e) { try { localStorage.removeItem(cacheKey); } catch(_) {} }
   try {
-    const res = await fetch(`https://api.alquran.cloud/v1/page/${pageNum}/quran-uthmani`);
+    const res = await fetchWithTimeout(`https://api.alquran.cloud/v1/page/${pageNum}/quran-uthmani`);
     if(!res.ok) throw new Error('Quran API HTTP error');
     const data = await res.json();
     if(data.code === 200 && data.data && data.data.number === pageNum && Array.isArray(data.data.ayahs)) {
       const ayahs = data.data.ayahs.map(a => ({
-        surah: a.surah.number, surahName: a.surah.name,
-        number: a.numberInSurah, text: a.text, juz: a.juz, page: a.page
+        surah: a && a.surah ? a.surah.number : NaN, surahName: a && a.surah ? a.surah.name : '',
+        number: a ? a.numberInSurah : NaN, text: a ? a.text : '', juz: a ? a.juz : NaN, page: a ? a.page : NaN
       }));
       if(!ayahs.length || ayahs.some(a => !Number.isInteger(a.surah) || a.surah < 1 || a.surah > 114 || !Number.isInteger(a.number) || a.page !== pageNum || typeof a.text !== 'string' || !a.text.length)) return null;
-      try { localStorage.setItem(cacheKey, JSON.stringify(ayahs)); } catch(e) {}
+      lsCacheSet(cacheKey, JSON.stringify(ayahs));
       return ayahs;
     }
   } catch(e) {}
@@ -2871,7 +2888,7 @@ async function openPage(pageNum) {
   const ayahs = await fetchPageVerses(pageNum);
   if(requestToken !== qPageRequestToken) return;
   if(!ayahs) {
-    display.innerHTML = '<div class="q-loading" style="color:#e57373;">⚠ تعذّر تحميل الصفحة. تحقق من الاتصال.</div>';
+    display.innerHTML = `<div class="q-loading" style="color:#e57373;">⚠ تعذّر تحميل الصفحة. تحقق من الاتصال.<br><button class="q-va-btn" style="margin-top:12px;" onclick="openPage(${pageNum})">↻ إعادة المحاولة</button></div>`;
     return;
   }
 
@@ -2899,7 +2916,7 @@ async function openPage(pageNum) {
       }
       lastSurah = a.surah;
     }
-    html += `${a.text} <span class="q-verse-num">${toArabicNum(a.number)}</span> `;
+    html += `${escHtml(a.text)} <span class="q-verse-num">${toArabicNum(a.number)}</span> `;
   }
   html += '</div>';
   display.innerHTML = html;
@@ -2918,7 +2935,7 @@ function nextPage() { openPage(qCurrentPage + 1); }
 function saveLastRead(surahId, verseNum) {
   const meta = SURAH_META[surahId-1];
   qLastRead = { surahId, verseNum, surahName: meta.name };
-  localStorage.setItem('zadi_q_lastread', JSON.stringify(qLastRead));
+  safeLSSet('zadi_q_lastread', JSON.stringify(qLastRead));
   updateLastReadBanner();
 }
 
@@ -2935,7 +2952,7 @@ function updateLastReadBanner() {
 function saveWaypoint(surahId, verseNum) {
   const meta = SURAH_META[surahId-1];
   qWaypoint = { surahId, verseNum, surahName: meta.name };
-  localStorage.setItem('zadi_q_waypoint', JSON.stringify(qWaypoint));
+  safeLSSet('zadi_q_waypoint', JSON.stringify(qWaypoint));
   updateWaypointBanner();
   showToast('🔖 تم حفظ نقطة الوصول هنا');
 }
@@ -2944,15 +2961,12 @@ function saveWaypoint(surahId, verseNum) {
 function savePageWaypoint() {
   // الحصول على أول آية في الصفحة الحالية من cache
   const cacheKey = `zadi_q_page_${qCurrentPage}`;
-  const cached = localStorage.getItem(cacheKey);
   let surahId = 1, verseNum = 1;
-  if(cached) {
-    const ayahs = JSON.parse(cached);
-    if(ayahs && ayahs.length) { surahId = ayahs[0].surah; verseNum = ayahs[0].number; }
-  }
+  const ayahs = safeLSParse(cacheKey, null, v => Array.isArray(v) && v.length && Number.isInteger(v[0].surah) && v[0].surah >= 1 && v[0].surah <= 114 && Number.isInteger(v[0].number));
+  if(ayahs) { surahId = ayahs[0].surah; verseNum = ayahs[0].number; }
   const meta = SURAH_META[surahId-1];
   qWaypoint = { surahId, verseNum, surahName: meta.name, page: qCurrentPage };
-  localStorage.setItem('zadi_q_waypoint', JSON.stringify(qWaypoint));
+  safeLSSet('zadi_q_waypoint', JSON.stringify(qWaypoint));
   updateWaypointBanner();
   // تأثير بصري على الزر
   const btn = document.getElementById('q-page-bookmark-btn');
@@ -3001,19 +3015,35 @@ function toggleVerseBookmark(surahId, verseNum, btn) {
     btn.classList.add('bookmarked');
     btn.innerHTML = '🔖 محفوظة';
   }
-  localStorage.setItem('zadi_q_bookmarks', JSON.stringify(qBookmarks));
+  if(!safeLSSet('zadi_q_bookmarks', JSON.stringify(qBookmarks))) showToast('⚠ تعذّر حفظ الإشارة المرجعية على هذا الجهاز');
 }
 
 function toggleQuranBookmark() {
+  if(qViewMode === 'page') { savePageWaypoint(); return; }
   if(!qCurrentSurah) return;
   const el = document.getElementById('qv-1');
   if(el) toggleVerseBookmark(qCurrentSurah, 1, el.querySelector('.q-va-btn'));
 }
 
-function copyVerse(surahId, verseNum, text) {
+let qShownVerses = { id: 0, verses: [] };
+function copyVerse(surahId, verseNum) {
   const meta = SURAH_META[surahId-1];
+  const text = qShownVerses.id === surahId ? qShownVerses.verses[verseNum-1] : '';
+  if(!meta || typeof text !== 'string' || !text) { showToast('⚠ تعذّر نسخ الآية'); return; }
   const full = text + '\n[' + meta.name + ' ' + surahId + ':' + verseNum + ']';
-  navigator.clipboard.writeText(full).then(()=>showToast('تم نسخ الآية ✓'));
+  const fallback = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = full; ta.setAttribute('readonly',''); ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0;';
+      document.body.appendChild(ta); ta.select();
+      const okc = document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(okc ? 'تم نسخ الآية ✓' : '⚠ تعذّر نسخ الآية');
+    } catch(e) { showToast('⚠ تعذّر نسخ الآية'); }
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(full).then(()=>showToast('تم نسخ الآية ✓'), fallback);
+  } else { fallback(); }
 }
 
 function toArabicNum(n) {
@@ -3035,23 +3065,33 @@ function searchQuran() {
   searchTimer = setTimeout(doSearch, 400);
 }
 
+let qSearchToken = 0;
+// يحوّل ردّ البحث إلى نتائج صالحة فقط (سورة 1–114 وآية صحيحة ونص)
+function parseSearchMatches(data, limit){
+  if(!data || data.code !== 200 || !data.data || !Array.isArray(data.data.matches)) return [];
+  return data.data.matches.filter(m => m && m.surah && isIntIn(m.surah.number,1,114) && Number.isInteger(m.numberInSurah) && m.numberInSurah >= 1 && typeof m.text === 'string').slice(0, limit);
+}
 async function doSearch() {
   const q = document.getElementById('q-so-input').value.trim();
   const res = document.getElementById('q-so-results');
+  const token = ++qSearchToken;
   if(q.length < 2) { res.innerHTML = '<div style="text-align:center;color:var(--text3);padding:40px 20px;">اكتب على الأقل حرفين</div>'; return; }
   res.innerHTML = '<div class="q-loading"><span class="q-load-spinner">🔄</span>جاري البحث...</div>';
   try {
-    const response = await fetch(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/ar`);
+    const response = await fetchWithTimeout(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/ar`);
+    if(!response.ok && response.status !== 404) throw new Error('HTTP '+response.status);
     const data = await response.json();
-    if(data.code===200 && data.data.matches){
-      const matches = data.data.matches.slice(0,30);
-      res.innerHTML = matches.length ? matches.map(m=>`
-        <div class="q-sr-item" onclick="closeQuranSearch();openSurah(${m.surah.number},${m.numberInSurah})">
-          <div class="q-sr-ref">سورة ${m.surah.name} · الآية ${m.numberInSurah}</div>
-          <div class="q-sr-text">${m.text}</div>
-        </div>`).join('') : '<div style="text-align:center;color:var(--text3);padding:30px;">لا نتائج</div>';
-    } else { res.innerHTML = '<div style="text-align:center;color:var(--text3);padding:30px;">لا نتائج</div>'; }
-  } catch(e) { res.innerHTML = '<div style="text-align:center;color:#e57373;padding:30px;">⚠ تعذّر البحث. تحقق من الاتصال.</div>'; }
+    if(token !== qSearchToken) return; // بحث أحدث حلّ محلّه
+    const matches = parseSearchMatches(data, 30);
+    res.innerHTML = matches.length ? matches.map(m=>`
+      <div class="q-sr-item" onclick="closeQuranSearch();openSurah(${m.surah.number},${m.numberInSurah})">
+        <div class="q-sr-ref">سورة ${escHtml(m.surah.name)} · الآية ${m.numberInSurah}</div>
+        <div class="q-sr-text">${escHtml(m.text)}</div>
+      </div>`).join('') : '<div style="text-align:center;color:var(--text3);padding:30px;">لا نتائج</div>';
+  } catch(e) {
+    if(token !== qSearchToken) return;
+    res.innerHTML = '<div style="text-align:center;color:#e57373;padding:30px;">⚠ تعذّر البحث. تحقق من الاتصال.</div>';
+  }
 }
 
 // ==================== GLOBAL SEARCH (across Quran, Tafsir, Athkar, Hisn al-Muslim, Dua, Stories) ====================
@@ -3203,36 +3243,26 @@ async function runGlobalSearch() {
 
   if(needQuran){
     remotePromises.push(
-      fetch(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/ar`)
+      fetchWithTimeout(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/ar`)
         .then(r=>r.json())
-        .then(data=>{
-          if(data.code===200 && data.data.matches){
-            return data.data.matches.slice(0,15).map(m=>({
+        .then(data=>parseSearchMatches(data,15).map(m=>({
               badge:'quran',
-              label:`سورة ${m.surah.name} · الآية ${m.numberInSurah}`,
-              text:m.text,
+              label:`سورة ${escHtml(m.surah.name)} · الآية ${m.numberInSurah}`,
+              text:escHtml(m.text),
               action:`openSurah(${m.surah.number},${m.numberInSurah})`
-            }));
-          }
-          return [];
-        }).catch(()=>[])
+            }))).catch(()=>[])
     );
   }
   if(needTafsir){
     remotePromises.push(
-      fetch(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/ar.muyassar`)
+      fetchWithTimeout(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/ar.muyassar`)
         .then(r=>r.json())
-        .then(data=>{
-          if(data.code===200 && data.data.matches){
-            return data.data.matches.slice(0,15).map(m=>({
+        .then(data=>parseSearchMatches(data,15).map(m=>({
               badge:'tafsir',
-              label:`تفسير الميسر · سورة ${m.surah.name} الآية ${m.numberInSurah}`,
-              text:m.text,
+              label:`تفسير الميسر · سورة ${escHtml(m.surah.name)} الآية ${m.numberInSurah}`,
+              text:escHtml(m.text),
               action:`openSurah(${m.surah.number},${m.numberInSurah});setTimeout(()=>showTafsir(${m.surah.number},${m.numberInSurah}),300)`
-            }));
-          }
-          return [];
-        }).catch(()=>[])
+            }))).catch(()=>[])
     );
   }
 
@@ -3264,12 +3294,12 @@ function applyQuranFont() {
 }
 function changeFontSize(d) {
   qFontSize = Math.min(3, Math.max(0.9, qFontSize + d));
-  localStorage.setItem('zadi_q_fontsize', qFontSize);
+  safeLSSet('zadi_q_fontsize', qFontSize);
   applyQuranFont();
 }
 function changeLineHeight(d) {
   qLineH = Math.min(4.5, Math.max(1.5, qLineH + d));
-  localStorage.setItem('zadi_q_lineh', qLineH);
+  safeLSSet('zadi_q_lineh', qLineH);
   applyQuranFont();
 }
 function openFontPanel() { document.getElementById('font-panel').classList.toggle('show'); }
@@ -3285,37 +3315,142 @@ function showToast(msg) {
   setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.style.display='none',400); }, 2000);
 }
 
-// Export / Import data
-function exportData() {
-  const data = {
-    reminders: JSON.parse(localStorage.getItem('zadi_reminders')||'[]'),
-    bookmarks: JSON.parse(localStorage.getItem('zadi_q_bookmarks')||'{}'),
-    lastRead: JSON.parse(localStorage.getItem('zadi_q_lastread')||'null'),
-    waypoint: JSON.parse(localStorage.getItem('zadi_q_waypoint')||'null'),
-    exported: new Date().toISOString()
+// ==================== EXPORT / IMPORT (2.0.57) ====================
+// صيغة النسخة الاحتياطية مرقّمة بالإصدار (format). الإصدار 1 (الملفات القديمة بلا حقل format) يحوي التذكيرات
+// والعلامات المرجعية وآخر قراءة ونقطة الوصول فقط؛ الإصدار 2 يضيف الأذكار والتسبيح والختمة.
+const BACKUP_FORMAT = 2;
+const BACKUP_MAX_BYTES = 5 * 1024 * 1024;
+function sanitizeReminders(a){
+  const out = []; let skipped = 0;
+  if(!Array.isArray(a)) return {items:out, skipped:0};
+  const seen = new Set();
+  a.slice(0,2000).forEach(r=>{
+    if(!isPlainObj(r) || typeof r.title !== 'string' || !r.title.trim() || typeof r.datetime !== 'string' || isNaN(new Date(r.datetime).getTime())){ skipped++; return; }
+    let id = Number(r.id);
+    if(!Number.isFinite(id) || seen.has(id)) id = Date.now() + out.length + Math.floor(Math.random()*1000);
+    seen.add(id);
+    out.push({ id, title:r.title.slice(0,200), datetime:r.datetime.slice(0,40),
+      note: typeof r.note==='string' ? r.note.slice(0,1000) : '',
+      icon: typeof r.icon==='string' ? r.icon.slice(0,16) : '🔔',
+      done: r.done === true });
+  });
+  return {items:out, skipped};
+}
+function sanitizePointer(v){
+  if(!validPointer(v) || v === null) return null;
+  const o = { surahId:v.surahId, verseNum:v.verseNum, surahName:String(v.surahName).slice(0,60) };
+  if(isIntIn(v.page,1,604)) o.page = v.page;
+  return o;
+}
+function sanitizeKhatma(d){
+  if(!isPlainObj(d)) return null;
+  const c = Number(d.current), dl = Number(d.daily);
+  return { current:(Number.isFinite(c)&&c>0)?Math.min(604,Math.floor(c)):0, daily:(Number.isFinite(dl)&&dl>0)?Math.min(604,Math.floor(dl)):0 };
+}
+async function buildBackup(){
+  const athkar = {};
+  for(const t of ATHKAR_TYPES){ athkar[t] = sanitizeAthkarState(t, await dbGet('athkar', t)); }
+  const tasbih = sanitizeTasbihData(await dbGet('tasbih','data'));
+  const khatma = sanitizeKhatma(await dbGet('khatma','data')) || {current:0, daily:0};
+  return {
+    app: 'zadi', format: BACKUP_FORMAT, exported: new Date().toISOString(),
+    reminders: sanitizeReminders(reminders).items,
+    bookmarks: sanitizeBookmarks(qBookmarks),
+    lastRead: sanitizePointer(qLastRead),
+    waypoint: sanitizePointer(qWaypoint),
+    athkar, tasbih, khatma
   };
+}
+async function exportData() {
+  let data;
+  try{ data = await buildBackup(); }catch(e){ alert('تعذّر إنشاء النسخة الاحتياطية'); return; }
   const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'zadi_backup_' + new Date().toLocaleDateString('en').replace(/\//g,'-') + '.json';
-  a.click();
+  const url = URL.createObjectURL(blob);
+  a.href = url;
+  const n = new Date(), p = x => String(x).padStart(2,'0');
+  a.download = 'zadi_backup_' + n.getFullYear() + '-' + p(n.getMonth()+1) + '-' + p(n.getDate()) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 10000);
+  showToast('✓ تم تصدير النسخة الاحتياطية');
+}
+// يتحقق من كل جزء على حدة؛ الجزء التالف يُتجاهل ولا يُرفض الملف كله. يُرجع {plan, summary, ignored} أو null إن لم يكن الملف نسخة زادي.
+function parseBackup(text){
+  let d;
+  try{ d = JSON.parse(text); }catch(e){ return null; }
+  if(!isPlainObj(d)) return null;
+  if(d.app !== undefined && d.app !== 'zadi') return null;
+  const fmt = d.format === undefined ? 1 : d.format;
+  if(!Number.isInteger(fmt) || fmt < 1 || fmt > BACKUP_FORMAT) return {future:true};
+  const plan = {}, summary = [], ignored = [];
+  if(d.reminders !== undefined){
+    if(Array.isArray(d.reminders)){ const r = sanitizeReminders(d.reminders); plan.reminders = r.items; summary.push('التذكيرات: ' + r.items.length); if(r.skipped) ignored.push('تذكيرات تالفة: ' + r.skipped); }
+    else ignored.push('التذكيرات');
+  }
+  if(d.bookmarks !== undefined){
+    if(isPlainObj(d.bookmarks)){ const b = sanitizeBookmarks(d.bookmarks); const total = Object.keys(d.bookmarks).length; plan.bookmarks = b; summary.push('العلامات المرجعية: ' + Object.keys(b).length); if(total > Object.keys(b).length) ignored.push('علامات تالفة: ' + (total - Object.keys(b).length)); }
+    else ignored.push('العلامات المرجعية');
+  }
+  ['lastRead','waypoint'].forEach(k=>{
+    if(d[k] === undefined || d[k] === null) return;
+    const p = sanitizePointer(d[k]);
+    if(p){ plan[k] = p; summary.push(k==='lastRead' ? 'آخر قراءة' : 'نقطة الوصول'); } else ignored.push(k==='lastRead' ? 'آخر قراءة' : 'نقطة الوصول');
+  });
+  if(fmt >= 2){
+    if(isPlainObj(d.athkar)){
+      plan.athkar = {}; let n = 0;
+      ATHKAR_TYPES.forEach(t=>{ if(d.athkar[t] !== undefined){ if(isPlainObj(d.athkar[t])){ plan.athkar[t] = sanitizeAthkarState(t, d.athkar[t]); n++; } else ignored.push('أذكار ' + t); } });
+      if(n) summary.push('حالة الأذكار'); else delete plan.athkar;
+    } else if(d.athkar !== undefined) ignored.push('الأذكار');
+    if(d.tasbih !== undefined){
+      if(isPlainObj(d.tasbih)){ plan.tasbih = sanitizeTasbihData(d.tasbih); summary.push('التسبيح'); } else ignored.push('التسبيح');
+    }
+    if(d.khatma !== undefined){
+      const k = sanitizeKhatma(d.khatma);
+      if(k){ plan.khatma = k; summary.push('الختمة'); } else ignored.push('الختمة');
+    }
+  }
+  return { plan, summary, ignored, fmt };
+}
+async function applyBackup(plan){
+  let failed = 0;
+  if(plan.reminders){ reminders = plan.reminders.slice().sort((a,b)=>new Date(a.datetime)-new Date(b.datetime)); if(!safeLSSet('zadi_reminders', JSON.stringify(reminders))) failed++; renderReminders(); }
+  if(plan.bookmarks){ qBookmarks = plan.bookmarks; if(!safeLSSet('zadi_q_bookmarks', JSON.stringify(qBookmarks))) failed++; }
+  if(plan.lastRead){ qLastRead = plan.lastRead; if(!safeLSSet('zadi_q_lastread', JSON.stringify(qLastRead))) failed++; try{ updateLastReadBanner(); }catch(_){} }
+  if(plan.waypoint){ qWaypoint = plan.waypoint; if(!safeLSSet('zadi_q_waypoint', JSON.stringify(qWaypoint))) failed++; try{ updateWaypointBanner(); }catch(_){} }
+  if(plan.athkar){
+    for(const t of Object.keys(plan.athkar)){ athkarState[t] = plan.athkar[t]; if(!await dbSet('athkar', t, athkarState[t])) failed++; renderAthkar(t); }
+    updateAthkarProgress();
+  }
+  if(plan.tasbih){ tasbihData = plan.tasbih; if(!await dbSet('tasbih','data',tasbihData)) failed++; rolloverTasbihDay(); updateTasbihUI(); }
+  if(plan.khatma){
+    if(!await dbSet('khatma','data',plan.khatma)) failed++;
+    const kc = document.getElementById('k-current'), kd = document.getElementById('k-daily');
+    if(kc) kc.value = plan.khatma.current > 0 ? plan.khatma.current : '';
+    if(kd) kd.value = plan.khatma.daily > 0 ? plan.khatma.daily : '';
+    updateKhatma();
+  }
+  return failed;
 }
 function importData() {
   const inp = document.createElement('input');
-  inp.type = 'file'; inp.accept = '.json';
+  inp.type = 'file'; inp.accept = '.json,application/json';
   inp.onchange = e => {
     const f = e.target.files[0]; if(!f) return;
+    if(f.size > BACKUP_MAX_BYTES){ alert('الملف كبير جداً ليكون نسخة احتياطية من زادي'); return; }
     const r = new FileReader();
-    r.onload = ev => {
-      try {
-        const d = JSON.parse(ev.target.result);
-        if(d.reminders) localStorage.setItem('zadi_reminders', JSON.stringify(d.reminders));
-        if(d.bookmarks) localStorage.setItem('zadi_q_bookmarks', JSON.stringify(d.bookmarks));
-        if(d.lastRead) localStorage.setItem('zadi_q_lastread', JSON.stringify(d.lastRead));
-        if(d.waypoint) localStorage.setItem('zadi_q_waypoint', JSON.stringify(d.waypoint));
-        showToast('✓ تم استيراد البيانات بنجاح');
-        renderReminders();
-      } catch(err) { alert('ملف غير صالح'); }
+    r.onerror = () => alert('تعذّرت قراءة الملف');
+    r.onload = async ev => {
+      const res = parseBackup(String(ev.target.result));
+      if(!res){ alert('ملف غير صالح'); return; }
+      if(res.future){ alert('هذه النسخة أُنشئت بإصدار أحدث من التطبيق. حدّث التطبيق ثم أعد المحاولة.'); return; }
+      if(!res.summary.length){ alert('لا توجد بيانات صالحة في هذا الملف'); return; }
+      let msg = 'سيتم استبدال بياناتك الحالية بما يلي:\n• ' + res.summary.join('\n• ');
+      if(res.ignored.length) msg += '\n\nسيُتجاهل (تالف): ' + res.ignored.join('، ');
+      msg += '\n\nالمتابعة؟';
+      if(!confirm(msg)) return;
+      const failed = await applyBackup(res.plan);
+      showToast(failed ? '⚠ استُوردت البيانات مع تعذّر حفظ بعضها' : '✓ تم استيراد البيانات بنجاح');
     };
     r.readAsText(f);
   };
@@ -3328,34 +3463,112 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==================== INDEXEDDB ====================
-let db;
+// 2.0.54: طبقة قاعدة بيانات موحّدة — لا ترفض أبداً (لا unhandled rejection)، تعالج فشل المعاملات
+// وإغلاق القاعدة وتعطّلها، وتحتفظ بنسخة احتياطية في localStorage عند تعذّر الكتابة في IndexedDB.
+let db = null;
+let dbOpenPromise = null;
+let dbWarnedAt = 0;
+const DB_FB_PREFIX = 'zadi_dbfb_';
+
+function dbWarn(msg){
+  // تنبيه واحد كل 15 ثانية كحد أقصى كي لا نزعج المستخدم عند كل ضغطة
+  const now = Date.now();
+  if(now - dbWarnedAt < 15000) return;
+  dbWarnedAt = now;
+  try{ showToast(msg || '⚠ تعذّر حفظ البيانات في قاعدة التطبيق'); }catch(_){}
+}
 function openDB(){
-  return new Promise((res,rej)=>{
-    const req=indexedDB.open('ZadiDB',3);
-    req.onupgradeneeded=e=>{
-      const d=e.target.result;
-      if(!d.objectStoreNames.contains('athkar')) d.createObjectStore('athkar');
-      if(!d.objectStoreNames.contains('tasbih')) d.createObjectStore('tasbih');
-      if(!d.objectStoreNames.contains('khatma')) d.createObjectStore('khatma');
-    };
-    req.onsuccess=e=>{db=e.target.result;res(db);};
-    req.onerror=()=>res(null); // resolve instead of reject so splash always hides
+  if(db) return Promise.resolve(db);
+  if(dbOpenPromise) return dbOpenPromise;
+  dbOpenPromise = new Promise(res=>{
+    let settled = false;
+    const done = v => { if(!settled){ settled = true; dbOpenPromise = null; res(v); } };
+    try{
+      if(typeof indexedDB === 'undefined' || !indexedDB){ done(null); return; }
+      const req = indexedDB.open('ZadiDB',3);
+      req.onupgradeneeded = e=>{
+        const d = e.target.result;
+        if(!d.objectStoreNames.contains('athkar')) d.createObjectStore('athkar');
+        if(!d.objectStoreNames.contains('tasbih')) d.createObjectStore('tasbih');
+        if(!d.objectStoreNames.contains('khatma')) d.createObjectStore('khatma');
+      };
+      req.onsuccess = e=>{
+        const d = e.target.result;
+        d.onversionchange = ()=>{ try{ d.close(); }catch(_){} if(db === d) db = null; };
+        d.onclose = ()=>{ if(db === d) db = null; };
+        db = d; done(d);
+      };
+      req.onerror = ()=>{ console.warn('IndexedDB open error', req.error); done(null); };
+      req.onblocked = ()=>{ console.warn('IndexedDB open blocked'); };
+    }catch(e){ console.warn('IndexedDB unavailable', e); done(null); }
   });
+  return dbOpenPromise;
 }
-function dbSet(store,key,val){
-  return new Promise(res=>{
-    const tx=db.transaction(store,'readwrite');
-    tx.objectStore(store).put(val,key);
-    tx.oncomplete=()=>res();
-  });
+function dbFbRead(store,key){
+  try{
+    const raw = safeLSGet(DB_FB_PREFIX+store+'_'+key);
+    if(!raw) return undefined;
+    const o = JSON.parse(raw);
+    return (o && typeof o === 'object' && 'v' in o) ? o.v : undefined;
+  }catch(e){ return undefined; }
 }
-function dbGet(store,key){
-  return new Promise(res=>{
-    const tx=db.transaction(store,'readonly');
-    const req=tx.objectStore(store).get(key);
-    req.onsuccess=()=>res(req.result);
-    req.onerror=()=>res(null);
-  });
+function dbFbWrite(store,key,val){
+  return safeLSSet(DB_FB_PREFIX+store+'_'+key, JSON.stringify({t:Date.now(), v:val}));
+}
+function dbFbClear(store,key){
+  try{ localStorage.removeItem(DB_FB_PREFIX+store+'_'+key); }catch(e){}
+}
+// تنفيذ معاملة واحدة؛ إن كان الاتصال مغلقاً/غير صالح (استثناء متزامن) نُعيد فتح القاعدة ونحاول مرة واحدة.
+async function dbRun(mode, fn){
+  for(let attempt=0; attempt<2; attempt++){
+    let stale = false, d = null;
+    try{ d = db || await openDB(); }catch(e){ d = null; }
+    if(!d) return { ok:false };
+    const r = await new Promise(res=>{
+      try{ fn(d, res); }
+      catch(e){ if(db === d) db = null; stale = true; res({ ok:false }); }
+    });
+    if(r.ok || !stale) return r;
+  }
+  return { ok:false };
+}
+// كتابة: تُرجع true عند نجاح الحفظ في IndexedDB، وإلا false (مع حفظ نسخة احتياطية). لا ترفض أبداً.
+async function dbSet(store,key,val){
+  let ok = false;
+  try{
+    const r = await dbRun('readwrite', (d,res)=>{
+      const tx = d.transaction(store,'readwrite');
+      tx.oncomplete = ()=>res({ok:true});
+      tx.onerror = ()=>res({ok:false});
+      tx.onabort = ()=>res({ok:false});
+      tx.objectStore(store).put(val,key);
+    });
+    ok = r.ok;
+  }catch(e){ ok = false; }
+  if(ok){ dbFbClear(store,key); return true; }
+  dbFbWrite(store,key,val);
+  dbWarn('⚠ تعذّر الحفظ في قاعدة التطبيق؛ حُفظت نسخة احتياطية مؤقتة');
+  return false;
+}
+// قراءة: تُرجع القيمة أو undefined. إن وُجدت نسخة احتياطية (أي أن آخر كتابة في IndexedDB فشلت) فهي الأحدث.
+async function dbGet(store,key){
+  let val, ok = false;
+  try{
+    const r = await dbRun('readonly', (d,res)=>{
+      const tx = d.transaction(store,'readonly');
+      const req = tx.objectStore(store).get(key);
+      req.onsuccess = ()=>res({ok:true, v:req.result});
+      req.onerror = ()=>res({ok:false});
+      tx.onabort = ()=>res({ok:false});
+    });
+    ok = r.ok; val = r.v;
+  }catch(e){ val = undefined; }
+  const fb = dbFbRead(store,key);
+  if(fb !== undefined){
+    if(ok){ dbSet(store,key,fb); } // محاولة مزامنة النسخة الاحتياطية إلى IndexedDB
+    return fb;
+  }
+  return val;
 }
 
 // ==================== ATHKAR DATA ====================
@@ -3364,7 +3577,6 @@ const SABAH = [
     "text": "أَعُوذُ بِاللهِ مِنَ الشَّيطَانِ الرَّجِيمِ\nاللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِّن عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ (آية الكرسي - البقرة 255)",
     "sub": "مرة واحدة — آية الكرسي (البقرة: 255). آية قرآنية تُقرأ، لكن لا يُجزم بفضلٍ خاصٍّ للصباح والمساء بلفظ «أُجير من الجن»؛ هذا التخصيص محل خلاف في ثبوته.",
     "count": 1,
-    "infoOnly": true,
     "source": "القرآن الكريم: البقرة 255",
     "grade": "قرآن كريم",
     "note": "آية قرآنية تُقرأ، لكن لا يُجزم بفضلٍ خاصٍّ للصباح والمساء بلفظ «أُجير من الجن»؛ هذا التخصيص محل خلاف في ثبوته."
@@ -3420,7 +3632,6 @@ const SABAH = [
     "text": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
     "sub": "أربع مرات — أبو داود 5069؛ النسائي في الكبرى 9837. ضعفه الألباني، وحسنه شعيب الأرناؤوط. لفظ الرواية المشهور «أصبحت» حتى في سياق «حين يصبح أو يمسي»؛ وبعض كتب الأذكار تكيّف اللفظ إلى «أمسيت» مساءً.",
     "count": 4,
-    "infoOnly": true,
     "source": "سنن أبي داود 5069",
     "grade": "مختلف فيه: ضعيف عند الألباني، وحسن عند شعيب الأرناؤوط",
     "note": "أُبقي للتوثيق مع بيان الخلاف؛ «أمسيت» تكييف للسياق لا اللفظ المشهور في رواية أبي داود."
@@ -3429,7 +3640,6 @@ const SABAH = [
     "text": "اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.",
     "sub": "مرة واحدة — أبو داود 5073؛ والنسائي في الكبرى 9835 والبيهقي 4368 بزيادة «أو بأحد من خلقك». ضعّفه الألباني وشعيب الأرناؤوط، وحسّنه ابن باز والمنذري لبعض الطرق.",
     "count": 1,
-    "infoOnly": true,
     "source": "أبو داود 5073؛ النسائي 9835؛ البيهقي 4368",
     "grade": "مختلف فيه: ضعيف عند الألباني وشعيب الأرناؤوط، وحسنه ابن باز والمنذري لبعض الطرق",
     "note": "اللفظ في أبي داود دون «أو بأحد من خلقك»، والزيادة واردة في طرق أخرى."
@@ -3438,7 +3648,6 @@ const SABAH = [
     "text": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
     "sub": "سبع مرات في الأثر الموقوف على أبي الدرداء — أبو داود 5081؛ ابن السني 71؛ ابن عساكر 36/149. الألباني: ضعيف موقوف؛ المنذري حسنه؛ وشعيب الأرناؤوط قال: رجاله ثقات وفي متنه زيادة منكرة. لا يُنسب إلى النبي ﷺ.",
     "count": 7,
-    "infoOnly": true,
     "source": "أبو داود 5081؛ ابن السني 71؛ ابن عساكر 36/149",
     "grade": "أثر موقوف مختلف فيه: ضعيف موقوف عند الألباني؛ والمنذري حسنه، وشعيب ذكر نكارة زيادة المتن",
     "note": "أثر موقوف على أبي الدرداء، وليس حديثاً نبوياً ثابتاً؛ الخلاف في درجته محفوظ."
@@ -3506,7 +3715,6 @@ const SABAH = [
     "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ، فَتْحَهُ وَنَصْرَهُ وَنُورَهُ وَبَرَكَتَهُ وَهُدَاهُ، وَأَعُوذُ بِكَ مِن شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",
     "sub": "مرة واحدة — أبو داود 5084. ضعيف عند الألباني وشعيب الأرناؤوط؛ حسنه الألباني في صحيح الجامع في حكم سابق، ثم ضعفه في موضع آخر. لا يُقدّم على الذكر الصحيح في مسلم 2723.",
     "count": 1,
-    "infoOnly": true,
     "source": "سنن أبي داود 5084؛ الطبراني 3453",
     "grade": "مختلف فيه؛ ضعفه الألباني في ضعيف أبي داود والسلسلة الضعيفة",
     "note": "صيغة زائدة على الذكر الصحيح في مسلم 2723؛ أبقيت للتوثيق دون عدٍّ."
@@ -3522,7 +3730,6 @@ const SABAH = [
     "text": "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
     "sub": "ثلاث مرات مساءً — الترمذي 3604؛ أحمد 7898. صححه الألباني في صحيح الترمذي 3604 وصحيح الجامع 6427. ومسلم 2709 يروي أصل التعوذ دون عدد الثلاث.",
     "count": 10,
-    "infoOnly": true,
     "source": "الترمذي 3604؛ أحمد 7898؛ مسلم 2709",
     "grade": "صحيح عند الألباني في صحيح الترمذي",
     "note": "أُبقيت الصيغة للتذكير بالصلاة على النبي، دون عدٍّ أو نسبة فضل خاص."
@@ -3531,7 +3738,6 @@ const SABAH = [
     "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ",
     "sub": "دعاء عام صحيح المعنى — ورد في مسند أحمد 19606 والأدب المفرد 716 بألفاظ؛ لا يثبت تخصيصه بالصباح والمساء.",
     "count": 1,
-    "infoOnly": true,
     "source": "مسند أحمد 19606؛ الأدب المفرد 716",
     "grade": "حسنه/صححه بعض أهل العلم",
     "note": "دعاء عام، لا يخصّص بوقت من غير دليل."
@@ -3540,7 +3746,6 @@ const SABAH = [
     "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",
     "sub": "دعاء ثابت في صحيح البخاري 6369، لكنه ليس مخصوصاً بالصباح أو المساء.",
     "count": 1,
-    "infoOnly": true,
     "source": "صحيح البخاري 6369",
     "grade": "صحيح",
     "note": "نُقل إلى خانة المعلومات حتى لا يُفهم أنه ورد صباحي أو مسائي مخصوص."
@@ -3549,7 +3754,6 @@ const SABAH = [
     "text": "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ، الْحَيُّ الْقَيُّومُ، وَأَتُوبُ إِلَيْهِ",
     "sub": "أبو داود 1517؛ الترمذي 3577. يُذكر في الاستغفار العام، ولا يثبت تخصيصه بالصباح أو المساء.",
     "count": 1,
-    "infoOnly": true,
     "source": "أبو داود 1517؛ الترمذي 3577",
     "grade": "حسن عند الترمذي",
     "note": "دعاء استغفار عام، وليس له عدد صباحي/مسائي ثابت."
@@ -3565,7 +3769,6 @@ const SABAH = [
     "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ، وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، وَأَنَّ اللَّهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ",
     "sub": "دعاء عام مركب من ألفاظ صحيحة المعنى، لكن لا يثبت بهذا الجمع حديثاً مرفوعاً؛ لا يُنسب إلى النبي ﷺ ولا يخصص بوقت.",
     "count": 1,
-    "infoOnly": true,
     "source": "لا يثبت له تخريج مرفوع بهذا اللفظ",
     "grade": "غير ثابت بهذا التركيب",
     "note": "يُعرض كدعاء عام لا كذكر مأثور."
@@ -3574,7 +3777,6 @@ const SABAH = [
     "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
     "sub": "مئة مرة في اليوم — صحيح البخاري 3293 وصحيح مسلم 2691. الحديث يذكر «في يوم» ولا يحدد الصباح ولا يقتضي مئة صباحاً ومئة مساءً.",
     "count": 100,
-    "infoOnly": true,
     "source": "صحيح البخاري 3293؛ صحيح مسلم 2691",
     "grade": "صحيح",
     "note": "أُبقي ضمن مختارات الصباح كما في بعض كتب الأذكار، لكن العدد يومي لا صباحي حصراً."
@@ -3590,7 +3792,6 @@ const SABAH = [
     "text": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
     "sub": "الاستغفار والتوبة مئة مرة في اليوم ثابتان في صحيح مسلم 2702؛ أما تخصيص هذه الصيغة بعينها صباحاً أو مساءً فليس في الحديث.",
     "count": 1,
-    "infoOnly": true,
     "source": "صحيح مسلم 2702؛ صحيح البخاري 6307",
     "grade": "صحيح",
     "note": "مئة مرة في اليوم إجمالاً، لا مئة صباحاً ومئة مساءً."
@@ -3609,7 +3810,6 @@ const MASA = [
     "text": "أَعُوذُ بِاللهِ مِنَ الشَّيطَانِ الرَّجِيمِ\nاللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِّن عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ (آية الكرسي - البقرة 255)",
     "sub": "مرة واحدة — آية الكرسي (البقرة: 255). آية قرآنية تُقرأ، لكن لا يُجزم بفضلٍ خاصٍّ للصباح والمساء بلفظ «أُجير من الجن»؛ هذا التخصيص محل خلاف في ثبوته.",
     "count": 1,
-    "infoOnly": true,
     "source": "القرآن الكريم: البقرة 255",
     "grade": "قرآن كريم",
     "note": "آية قرآنية تُقرأ، لكن لا يُجزم بفضلٍ خاصٍّ للصباح والمساء بلفظ «أُجير من الجن»؛ هذا التخصيص محل خلاف في ثبوته."
@@ -3665,7 +3865,6 @@ const MASA = [
     "text": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
     "sub": "أربع مرات — أبو داود 5069؛ النسائي في الكبرى 9837. ضعفه الألباني، وحسنه شعيب الأرناؤوط. لفظ الرواية المشهور «أصبحت» حتى في سياق «حين يصبح أو يمسي»؛ وبعض كتب الأذكار تكيّف اللفظ إلى «أمسيت» مساءً.",
     "count": 4,
-    "infoOnly": true,
     "source": "سنن أبي داود 5069",
     "grade": "مختلف فيه: ضعيف عند الألباني، وحسن عند شعيب الأرناؤوط",
     "note": "أُبقي للتوثيق مع بيان الخلاف؛ «أمسيت» تكييف للسياق لا اللفظ المشهور في رواية أبي داود."
@@ -3674,7 +3873,6 @@ const MASA = [
     "text": "اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.",
     "sub": "مرة واحدة — أبو داود 5073؛ والنسائي في الكبرى 9835 والبيهقي 4368 بزيادة «أو بأحد من خلقك». ضعّفه الألباني وشعيب الأرناؤوط، وحسنه ابن باز والمنذري لبعض الطرق.",
     "count": 1,
-    "infoOnly": true,
     "source": "أبو داود 5073؛ النسائي 9835؛ البيهقي 4368",
     "grade": "مختلف فيه: ضعيف عند الألباني وشعيب الأرناؤوط، وحسنه ابن باز والمنذري لبعض الطرق",
     "note": "في لفظ أبي داود «ومن قال مثل ذلك حين يمسي»؛ وترد زيادة «أو بأحد من خلقك» في طرق أخرى."
@@ -3683,7 +3881,6 @@ const MASA = [
     "text": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
     "sub": "سبع مرات في الأثر الموقوف على أبي الدرداء — أبو داود 5081؛ ابن السني 71؛ ابن عساكر 36/149. الألباني: ضعيف موقوف؛ المنذري حسنه؛ وشعيب الأرناؤوط قال: رجاله ثقات وفي متنه زيادة منكرة. لا يُنسب إلى النبي ﷺ.",
     "count": 7,
-    "infoOnly": true,
     "source": "أبو داود 5081؛ ابن السني 71؛ ابن عساكر 36/149",
     "grade": "أثر موقوف مختلف فيه: ضعيف موقوف عند الألباني؛ والمنذري حسنه، وشعيب ذكر نكارة زيادة المتن",
     "note": "أثر موقوف على أبي الدرداء، وليس حديثاً نبوياً ثابتاً؛ الخلاف في درجته محفوظ."
@@ -3714,10 +3911,9 @@ const MASA = [
     "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
     "sub": "رواية جويرية في صحيح مسلم 2726 جاءت في سياق الصباح بعد صلاة الصبح؛ لا يثبت تخصيص هذا الذكر بالمساء بهذا الحديث.",
     "count": 3,
-    "infoOnly": true,
     "source": "صحيح مسلم 2726",
     "grade": "صحيح في سياق الصباح",
-    "note": "للتنبيه فقط: ليس من ورد المساء في هذه الرواية."
+    "note": "ليس من ورد المساء في هذه الرواية."
   },
   {
     "text": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",
@@ -3751,7 +3947,6 @@ const MASA = [
     "text": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ، فَتْحَهَا وَنَصْرَهَا وَنُورَهَا وَبَرَكَتَهَا وَهُدَاهَا، وَأَعُوذُ بِكَ مِن شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا",
     "sub": "مرة واحدة — أبو داود 5084. ضعيف عند الألباني وشعيب الأرناؤوط؛ أُبقيت هذه الصيغة الزائدة للتوثيق فقط، والذكر الصحيح البديل في صحيح مسلم 2723.",
     "count": 1,
-    "infoOnly": true,
     "source": "سنن أبي داود 5084؛ الطبراني 3453",
     "grade": "مختلف فيه؛ ضعيف عند الألباني",
     "note": "لا تُقدَّم على صيغة مسلم 2723 الصحيحة."
@@ -3775,7 +3970,6 @@ const MASA = [
     "text": "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
     "sub": "الصلاة على النبي ﷺ مشروعة في كل وقت؛ أما تخصيص عشر مرات صباحاً ومساءً بحديث الشفاعة فإسناده ضعيف عند عدد من أهل الحديث. لا يثبت العدد بهذا الحديث.",
     "count": 10,
-    "infoOnly": true,
     "source": "الطبراني؛ ذكره الألباني في ضعيف الترغيب",
     "grade": "ضعيف في تخصيص عشر مرات صباحاً ومساءً",
     "note": "أُبقيت الصيغة للتذكير بالصلاة على النبي، دون عدٍّ أو نسبة فضل خاص."
@@ -3784,7 +3978,6 @@ const MASA = [
     "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ",
     "sub": "دعاء عام صحيح المعنى — ورد في مسند أحمد 19606 والأدب المفرد 716 بألفاظ؛ لا يثبت تخصيصه بالصباح والمساء.",
     "count": 1,
-    "infoOnly": true,
     "source": "مسند أحمد 19606؛ الأدب المفرد 716",
     "grade": "حسنه/صححه بعض أهل العلم",
     "note": "دعاء عام، لا يخصّص بوقت من غير دليل."
@@ -3793,7 +3986,6 @@ const MASA = [
     "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",
     "sub": "دعاء ثابت في صحيح البخاري 6369، لكنه ليس مخصوصاً بالصباح أو المساء.",
     "count": 1,
-    "infoOnly": true,
     "source": "صحيح البخاري 6369",
     "grade": "صحيح"
   },
@@ -3801,7 +3993,6 @@ const MASA = [
     "text": "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ، الْحَيُّ الْقَيُّومُ، وَأَتُوبُ إِلَيْهِ",
     "sub": "أبو داود 1517؛ الترمذي 3577. يُذكر في الاستغفار العام، ولا يثبت تخصيصه بالصباح أو المساء.",
     "count": 1,
-    "infoOnly": true,
     "source": "أبو داود 1517؛ الترمذي 3577",
     "grade": "حسن عند الترمذي"
   },
@@ -3809,7 +4000,6 @@ const MASA = [
     "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ، وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، وَأَنَّ اللَّهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ",
     "sub": "دعاء عام مركب من ألفاظ صحيحة المعنى، لكن لا يثبت بهذا الجمع حديثاً مرفوعاً؛ لا يُنسب إلى النبي ﷺ ولا يخصص بوقت.",
     "count": 1,
-    "infoOnly": true,
     "source": "لا يثبت له تخريج مرفوع بهذا اللفظ",
     "grade": "غير ثابت بهذا التركيب"
   },
@@ -3817,7 +4007,6 @@ const MASA = [
     "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
     "sub": "مئة مرة في اليوم — صحيح البخاري 3293 وصحيح مسلم 2691. الحديث يذكر «في يوم» ولا يحدد المساء ولا يقتضي مئة صباحاً ومئة مساءً.",
     "count": 100,
-    "infoOnly": true,
     "source": "صحيح البخاري 3293؛ صحيح مسلم 2691",
     "grade": "صحيح",
     "note": "لا يُعدّ ورداً مسائياً مستقلاً."
@@ -3833,7 +4022,6 @@ const MASA = [
     "text": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
     "sub": "الاستغفار والتوبة مئة مرة في اليوم ثابتان في صحيح مسلم 2702؛ أما تخصيص هذه الصيغة بعينها مساءً فليس في الحديث.",
     "count": 100,
-    "infoOnly": true,
     "source": "صحيح مسلم 2702؛ صحيح البخاري 6307",
     "grade": "صحيح",
     "note": "مئة مرة في اليوم إجمالاً، لا مئة مساءً."
@@ -3947,20 +4135,28 @@ const JAWAMI_DUAA = [
 
 let athkarState = {sabah:{}, masa:{}, wird:{}, wirdq:{}, anbiya:{}, jawami:{}};
 
+const ATHKAR_TYPES = ['sabah','masa','wird','wirdq','anbiya','jawami'];
+function getAthkarData(type){
+  return type==='sabah'?SABAH:(type==='masa'?MASA:(type==='wird'?WIRD:(type==='wirdq'?WIRD_QURAN:(type==='jawami'?JAWAMI_DUAA:ANBIYA_DUAA))));
+}
+// تنظيف حالة الأذكار المقروءة: كائن عادي فقط، مفاتيح فهرس صحيحة، وقيم أعداد صحيحة بين 0 وعدد الذكر.
+function sanitizeAthkarState(type, raw){
+  const out = {};
+  if(!isPlainObj(raw)) return out;
+  const data = getAthkarData(type);
+  Object.keys(raw).forEach(k=>{
+    const i = Number(k);
+    const v = Number(raw[k]);
+    if(!Number.isInteger(i) || i < 0 || i >= data.length) return;
+    if(!Number.isFinite(v) || v <= 0) return;
+    out[i] = Math.min(Math.floor(v), data[i].count);
+  });
+  return out;
+}
 async function loadAthkar(){
   try{
-    const s = await dbGet('athkar','sabah');
-    const m = await dbGet('athkar','masa');
-    const w = await dbGet('athkar','wird');
-    const wq = await dbGet('athkar','wirdq');
-    const an = await dbGet('athkar','anbiya');
-    const jw = await dbGet('athkar','jawami');
-    athkarState.sabah = s || {};
-    athkarState.masa  = m || {};
-    athkarState.wird  = w || {};
-    athkarState.wirdq = wq || {};
-    athkarState.anbiya = an || {};
-    athkarState.jawami = jw || {};
+    const vals = await Promise.all(ATHKAR_TYPES.map(t => dbGet('athkar', t)));
+    ATHKAR_TYPES.forEach((t,idx)=>{ athkarState[t] = sanitizeAthkarState(t, vals[idx]); });
   } catch(e){
     console.warn('athkar load error - using empty state',e);
     athkarState = {sabah:{}, masa:{}, wird:{}, wirdq:{}, anbiya:{}, jawami:{}};
@@ -3988,7 +4184,7 @@ function renderAthkar(type){
     div.className='dhikr-item'+(done?' done':'');
     div.innerHTML=`
       <div class="dhikr-text">${d.text.replace(/\n/g,'<br>')}</div>
-      <div class="dhikr-sub">${d.sub}</div>
+      ${type==='sabah' ? '' : `<div class="dhikr-sub">${d.sub}</div>`}
       <div class="dhikr-controls">
         ${infoOnly ? `<div class="dhikr-count">ℹ️ ${LANG[currentLang].info_only}</div><button class="btn-tap" type="button" onclick="scrollToFollowingDhikr('${type}',${i},${data.length})" title="الانتقال إلى الذكر التالي">ℹ️ ${LANG[currentLang].info_only} ← ${LANG[currentLang].next_dhikr}</button>` : `
         <div class="dhikr-count">العدد: <span id="cnt-${type}-${i}">${cur}</span>/${d.count}</div>
@@ -4015,8 +4211,8 @@ function scrollToFollowingDhikr(type, currentIdx, totalItems){
 }
 
 async function tapAthkar(type,i){
-  const data = type==='sabah'?SABAH:(type==='masa'?MASA:(type==='wird'?WIRD:(type==='wirdq'?WIRD_QURAN:(type==='jawami'?JAWAMI_DUAA:ANBIYA_DUAA))));
-  if(data[i].infoOnly) return;
+  const data = getAthkarData(type);
+  if(!data[i] || data[i].infoOnly) return;
   if(!athkarState[type][i]) athkarState[type][i]=0;
   if(athkarState[type][i]>=data[i].count) return;
 
@@ -4043,25 +4239,22 @@ async function tapAthkar(type,i){
   }
   updateAthkarProgress();
 
-  // Save async in background - if fails, state is still correct in memory
-  try{ await dbSet('athkar',type,athkarState[type]); }
-  catch(e){ console.warn('athkar save error',e); }
+  // Save async in background - الحالة في الذاكرة صحيحة؛ dbSet يعالج الفشل وينبّه المستخدم
+  await dbSet('athkar',type,athkarState[type]);
 }
 async function resetAthkar(type,i){
   athkarState[type][i]=0;
   renderAthkar(type); updateAthkarProgress();
-  try{ await dbSet('athkar',type,athkarState[type]); }
-  catch(e){ console.warn('athkar reset error',e); }
+  await dbSet('athkar',type,athkarState[type]);
 }
 async function resetAllAthkar(){
   athkarState={sabah:{},masa:{},wird:{},wirdq:{},anbiya:{},jawami:{}};
-  await dbSet('athkar','sabah',{});
-  await dbSet('athkar','masa',{});
-  await dbSet('athkar','wird',{});
-  await dbSet('athkar','wirdq',{});
-  await dbSet('athkar','anbiya',{});
-  await dbSet('athkar','jawami',{});
-  renderAthkar('sabah'); renderAthkar('masa'); renderAthkar('wird'); renderAthkar('wirdq'); renderAthkar('anbiya'); renderAthkar('jawami'); updateAthkarProgress();
+  ATHKAR_TYPES.forEach(t=>renderAthkar(t));
+  updateAthkarProgress();
+  const results = await Promise.all(ATHKAR_TYPES.map(t => dbSet('athkar', t, {})));
+  if(results.some(r => !r)){
+    showToast('⚠ تم التصفير على الشاشة لكن تعذّر تثبيته في قاعدة التطبيق بالكامل');
+  }
 }
 function scrollToNextDhikr(type, doneIdx, data){
   // لا نتجاوز بطاقات «للتنبيه فقط»: يجب أن تظهر للمستخدم ضمن تسلسل الأذكار.
@@ -4159,7 +4352,7 @@ async function fetchTafsirSurah(surahId){
   const cacheKey = 'zadi_tafsir_muyassar_v2_' + surahId;
   if(tafsirCache[surahId] && tafsirCache[surahId].length === meta.v) return tafsirCache[surahId];
   try {
-    const stored = localStorage.getItem(cacheKey);
+    const stored = safeLSGet(cacheKey);
     if(stored) {
       const parsed = JSON.parse(stored);
       if(Array.isArray(parsed) && parsed.length === meta.v && parsed.every(t => typeof t === 'string')) {
@@ -4170,7 +4363,7 @@ async function fetchTafsirSurah(surahId){
     }
   } catch(e) { try { localStorage.removeItem(cacheKey); } catch(_) {} }
   try {
-    const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/ar.muyassar`);
+    const res = await fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${surahId}/ar.muyassar`);
     if(!res.ok) throw new Error('Tafsir API HTTP error');
     const data = await res.json();
     if(data.code !== 200 || !data.data || !Array.isArray(data.data.ayahs)) return null;
@@ -4180,7 +4373,7 @@ async function fetchTafsirSurah(surahId){
     const texts = data.data.ayahs.map((a, i) => a && a.numberInSurah === i + 1 && a.surah && a.surah.number === surahId ? a.text : '');
     if(texts.length !== meta.v || texts.some(t => typeof t !== 'string' || !t.trim())) return null;
     tafsirCache[surahId] = texts;
-    try { localStorage.setItem(cacheKey, JSON.stringify(texts)); } catch(e) {}
+    lsCacheSet(cacheKey, JSON.stringify(texts));
     return texts;
   } catch(e) {
     return null;
@@ -4223,7 +4416,7 @@ const APP_FONT_SCALE_MIN = 0.85, APP_FONT_SCALE_MAX = 1.30, APP_FONT_SCALE_STEP 
 let appFontScale = 1;
 (function loadAppFontScale(){
   try {
-    const saved = parseFloat(localStorage.getItem(APP_FONT_SCALE_KEY));
+    const saved = parseFloat(safeLSGet(APP_FONT_SCALE_KEY));
     if(Number.isFinite(saved)) appFontScale = Math.min(APP_FONT_SCALE_MAX, Math.max(APP_FONT_SCALE_MIN, saved));
   } catch(e) {}
   applyAppFontScale();
@@ -4235,7 +4428,7 @@ function applyAppFontScale(){
 }
 function setAppFontScale(value){
   appFontScale = Math.min(APP_FONT_SCALE_MAX, Math.max(APP_FONT_SCALE_MIN, Math.round(value*100)/100));
-  try { localStorage.setItem(APP_FONT_SCALE_KEY, String(appFontScale)); } catch(e) {}
+  try { safeLSSet(APP_FONT_SCALE_KEY, String(appFontScale)); } catch(e) {}
   applyAppFontScale();
 }
 function changeAppFontScale(delta){ setAppFontScale(appFontScale + delta); }
@@ -4247,7 +4440,7 @@ const VIB_INTENSITY_MULT = { light:0.6, medium:1, strong:1.7 };
 let vibrationSettings = { enabled:true, intensity:'medium' };
 (function loadVibrationSettings(){
   try{
-    const raw = localStorage.getItem('zadi_vibration');
+    const raw = safeLSGet('zadi_vibration');
     if(raw){
       const parsed = JSON.parse(raw);
       if(typeof parsed.enabled==='boolean') vibrationSettings.enabled = parsed.enabled;
@@ -4256,7 +4449,7 @@ let vibrationSettings = { enabled:true, intensity:'medium' };
   }catch(e){}
 })();
 function saveVibrationSettings(){
-  try{ localStorage.setItem('zadi_vibration', JSON.stringify(vibrationSettings)); }catch(e){}
+  try{ safeLSSet('zadi_vibration', JSON.stringify(vibrationSettings)); }catch(e){}
 }
 function setVibrationEnabled(on){
   vibrationSettings.enabled = !!on;
@@ -4304,13 +4497,42 @@ const TASBIH_NAMES=['سبحان الله','الحمد لله','الله أكبر
 let tasbihIdx=0, tasbihSession=0;
 let tasbihData={totals:[0,0,0,0],today:[0,0,0,0],lastDate:''};
 
+// مصفوفة من 4 أعداد صحيحة غير سالبة (تعالج البيانات القديمة أو غير المكتملة أو التالفة)
+function sanitizeTasbihArr(a){
+  const out=[0,0,0,0];
+  if(Array.isArray(a)){
+    for(let i=0;i<4;i++){
+      const v=Number(a[i]);
+      out[i]=(Number.isFinite(v)&&v>0)?Math.floor(v):0;
+    }
+  }
+  return out;
+}
+function sanitizeTasbihData(d){
+  const out={totals:[0,0,0,0],today:[0,0,0,0],lastDate:''};
+  if(!isPlainObj(d)) return out;
+  out.totals=sanitizeTasbihArr(d.totals);
+  out.today=sanitizeTasbihArr(d.today);
+  out.lastDate=typeof d.lastDate==='string'?d.lastDate:'';
+  return out;
+}
+// تصفير عداد اليوم عند تغيّر التاريخ، مع حفظ التصفير فوراً كي لا يتكرر عند إعادة فتح التطبيق.
+// تُرجع true إذا حدث تصفير.
+function rolloverTasbihDay(){
+  const today=new Date().toDateString();
+  if(tasbihData.lastDate===today) return false;
+  tasbihData.today=[0,0,0,0];
+  tasbihData.lastDate=today;
+  dbSet('tasbih','data',tasbihData);
+  return true;
+}
 async function loadTasbih(){
   const d=await dbGet('tasbih','data');
-  if(d){
-    tasbihData=d;
-    const today=new Date().toDateString();
-    if(tasbihData.lastDate!==today){tasbihData.today=[0,0,0,0];tasbihData.lastDate=today;}
-  } else {tasbihData.lastDate=new Date().toDateString();}
+  tasbihData=sanitizeTasbihData(d);
+  if(!rolloverTasbihDay() && !isPlainObj(d)){
+    // لا بيانات محفوظة: ثبّت الحالة الابتدائية
+    dbSet('tasbih','data',tasbihData);
+  }
   updateTasbihUI();
 }
 function setTasbih(idx,btn){
@@ -4322,6 +4544,7 @@ function setTasbih(idx,btn){
 }
 async function tapTasbih(e){
   if(e) e.preventDefault();
+  rolloverTasbihDay(); // إذا بقي التطبيق مفتوحاً بعد منتصف الليل
   tasbihData.totals[tasbihIdx]++;
   tasbihData.today[tasbihIdx]++;
   tasbihSession++;
@@ -4333,7 +4556,7 @@ async function tapTasbih(e){
   }
   // Update display immediately (don't wait for DB)
   updateTasbihUI();
-  // Save async in background
+  // Save async in background (dbSet لا ترفض وتنبّه المستخدم عند الفشل)
   dbSet('tasbih','data',tasbihData);
   // Pulse animation on the number
   const d=document.getElementById('tasbih-display');
@@ -4421,11 +4644,17 @@ const PRAYER_METHOD_BY_COUNTRY = {
 };
 const PRAYER_METHOD_DEFAULT = [3,'رابطة العالم الإسلامي'];
 
+// جداول ثابتة لكل سنة (نزيب - غازي عنتاب). لإضافة سنة: PRAYER_TABLES[2027] = [...] بنفس البنية (12 شهراً × أيام × 6 أوقات بالدقائق).
+// إن غاب جدول السنة يُستعمل جدول 2026 كتقريب ويُنبَّه المستخدم في الملاحظة.
+const PRAYER_TABLES = { 2026: PRAYER_TABLE_2026 };
+function prayerTableHasYear(y){ return Object.prototype.hasOwnProperty.call(PRAYER_TABLES, y); }
+function prayerTableFor(y){ return PRAYER_TABLES[y] || PRAYER_TABLE_2026; }
+
 function getPrayerMinutes(date){
   const d=date||new Date();
   const month=d.getMonth();
   const day=d.getDate()-1;
-  const monthData=PRAYER_TABLE_2026[month];
+  const monthData=prayerTableFor(d.getFullYear())[month];
   const dayData=monthData[Math.min(day,monthData.length-1)];
   return dayData;
 }
@@ -4439,15 +4668,18 @@ function prayerMinToTime(total){
 function prayerCalKey(loc,year,month){
   return `${loc.lat.toFixed(3)}|${loc.lon.toFixed(3)}|${loc.method}|${year}-${month}`;
 }
+function validPrayerArr(a){
+  return Array.isArray(a) && a.length===6 && a.every(x=>Number.isInteger(x) && x>=0 && x<1440);
+}
 function loadPrayerCalStore(){
-  try { return JSON.parse(localStorage.getItem('zadi_prayer_cal') || '{}'); } catch(e){ return {}; }
+  return safeLSParse('zadi_prayer_cal', {}, isPlainObj);
 }
 function savePrayerCalStore(store){
   try {
     const keys = Object.keys(store);
     // نُبقي آخر 4 أشهر فقط
     while(keys.length > 4){ delete store[keys.shift()]; }
-    localStorage.setItem('zadi_prayer_cal', JSON.stringify(store));
+    safeLSSet('zadi_prayer_cal', JSON.stringify(store));
   } catch(e){}
 }
 
@@ -4458,13 +4690,26 @@ async function fetchPrayerMonth(loc, year, month){
   if(!res.ok) throw new Error('API error');
   const json = await res.json();
   const days = {};
-  (json.data || []).forEach(entry => {
-    const dnum = parseInt(entry.date.gregorian.day, 10);
-    const tm = entry.timings;
-    const toMin = s => { const [h,m] = String(s).trim().split(' ')[0].split(':').map(Number); return h*60+m; };
-    days[dnum] = [toMin(tm.Fajr), toMin(tm.Sunrise), toMin(tm.Dhuhr), toMin(tm.Asr), toMin(tm.Maghrib), toMin(tm.Isha)];
+  const toMin = s => { const [h,m] = String(s).trim().split(' ')[0].split(':').map(Number); return h*60+m; };
+  (Array.isArray(json.data) ? json.data : []).forEach(entry => {
+    try {
+      const dnum = parseInt(entry.date.gregorian.day, 10);
+      const tm = entry.timings;
+      const arr = [toMin(tm.Fajr), toMin(tm.Sunrise), toMin(tm.Dhuhr), toMin(tm.Asr), toMin(tm.Maghrib), toMin(tm.Isha)];
+      if(Number.isInteger(dnum) && dnum >= 1 && dnum <= 31 && validPrayerArr(arr)) days[dnum] = arr;
+    } catch(e){}
   });
-  if(!Object.keys(days).length) throw new Error('empty');
+  // المنطقة الزمنية للموقع (تُستعمل لتنبيه فرق الساعة فقط؛ لا تدخل في مفتاح التخزين)
+  try {
+    const tz = json.data && json.data[0] && json.data[0].meta && json.data[0].meta.timezone;
+    if(tz && typeof tz === 'string' && tzOffsetMin(tz, new Date()) !== null && loc.tz !== tz){
+      loc.tz = tz;
+      if(prayerLoc && prayerLoc !== loc && prayerLoc.lat === loc.lat && prayerLoc.lon === loc.lon) prayerLoc.tz = tz;
+      if(prayerLoc === loc && !loc.isDefault) savePrayerLoc();
+    }
+  } catch(e){}
+  // لا نحفظ شهراً ناقصاً: وإلا اعتُبر مكتملاً ولم يُعَد جلبه
+  if(Object.keys(days).length !== new Date(year, month, 0).getDate()) throw new Error('incomplete month');
   const store = loadPrayerCalStore();
   store[prayerCalKey(loc, year, month)] = days;
   savePrayerCalStore(store);
@@ -4473,9 +4718,9 @@ async function fetchPrayerMonth(loc, year, month){
 
 async function ensurePrayerCalendar(){
   if(!prayerLoc) return false;
-  const now = new Date();
+  const now = prayerLocalParts().date;
   const wanted = [[now.getFullYear(), now.getMonth()+1]];
-  if(now.getDate() >= 25){
+  if(now.getDate() >= 20){
     const n = new Date(now.getFullYear(), now.getMonth()+1, 1);
     wanted.push([n.getFullYear(), n.getMonth()+1]);
   }
@@ -4494,8 +4739,31 @@ function lookupSavedPrayer(date){
   if(!prayerLoc) return null;
   const store = loadPrayerCalStore();
   const days = store[prayerCalKey(prayerLoc, date.getFullYear(), date.getMonth()+1)];
-  return days && days[date.getDate()] ? days[date.getDate()] : null;
+  const arr = isPlainObj(days) ? days[date.getDate()] : null;
+  return validPrayerArr(arr) ? arr : null;
 }
+// أقرب يوم محفوظ لهذا الموقع (يُستخدم عند بدء التطبيق دون اتصال وانعدام بيانات اليوم)
+function nearestSavedPrayer(date){
+  if(!prayerLoc) return null;
+  const store = loadPrayerCalStore();
+  const prefix = `${prayerLoc.lat.toFixed(3)}|${prayerLoc.lon.toFixed(3)}|${prayerLoc.method}|`;
+  const target = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  let best = null, bestDiff = Infinity;
+  Object.keys(store).forEach(k=>{
+    if(k.indexOf(prefix) !== 0 || !isPlainObj(store[k])) return;
+    const ym = k.slice(prefix.length).split('-');
+    const y = +ym[0], m = +ym[1];
+    Object.keys(store[k]).forEach(dn=>{
+      const arr = store[k][dn];
+      if(!validPrayerArr(arr)) return;
+      const diff = Math.abs(Date.UTC(y, m-1, +dn) - target);
+      if(diff < bestDiff){ bestDiff = diff; best = {mins:arr, y, m, d:+dn}; }
+    });
+  });
+  return best;
+}
+let prayerTableForLoc = false; // true: لا بيانات محفوظة لموقع المستخدم فيُعرض جدول نزيب مؤقتاً
+let prayerStaleFrom = '';
 
 function calcPrayerTimes(date){
   const d = date || new Date();
@@ -4503,16 +4771,78 @@ function calcPrayerTimes(date){
     const mins = lookupSavedPrayer(d);
     if(mins){
       prayerLastKnown = mins;
-      if(prayerStale){ prayerStale = false; setPrayerNote(); }
+      if(prayerStale || prayerTableForLoc){ prayerStale = false; prayerTableForLoc = false; setPrayerNote(); }
       return mins.map(prayerMinToTime);
     }
-    // لا بيانات لهذا اليوم (لا اتصال بعد): نعرض آخر أوقات معروفة مع تنبيه بدل الرجوع لمدينة أخرى
+    // لا بيانات لهذا اليوم (لا اتصال بعد): نعرض أقرب أوقات محفوظة لموقعك مع تنبيه بدل الرجوع لمدينة أخرى
+    if(!prayerLastKnown){
+      const n = nearestSavedPrayer(d);
+      if(n){ prayerLastKnown = n.mins; prayerStaleFrom = `${n.y}-${String(n.m).padStart(2,'0')}-${String(n.d).padStart(2,'0')}`; }
+    }
     if(prayerLastKnown){
       if(!prayerStale){ prayerStale = true; setPrayerNote(); }
       return prayerLastKnown.map(prayerMinToTime);
     }
+    // لا شيء محفوظ لهذا الموقع: جدول نزيب مؤقتاً مع تنبيه صريح (لا يُعرض باسم موقع المستخدم)
+    if(!prayerTableForLoc && !(prayerLoc.isDefault && prayerTableHasYear(d.getFullYear()))){ prayerTableForLoc = true; setPrayerNote(); }
   }
   return getPrayerMinutes(d).map(prayerMinToTime);
+}
+
+// ---- تنبيه اختلاف ساعة الجهاز عن توقيت الموقع ----
+const PRAYER_DEFAULT_TZ = 'Europe/Istanbul'; // جدول نزيب الثابت بتوقيت تركيا
+const _tzFmtCache = {};
+// إزاحة المنطقة عن UTC بالدقائق (شرقاً موجبة) أو null إن لم تُدعم
+function tzOffsetMin(tz, d){
+  try {
+    let f = _tzFmtCache[tz];
+    if(!f) f = _tzFmtCache[tz] = new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
+    const o = {};
+    f.formatToParts(d).forEach(x => { o[x.type] = x.value; });
+    const asUTC = Date.UTC(+o.year, +o.month-1, +o.day, (+o.hour)%24, +o.minute, +o.second);
+    return Math.round((asUTC - Math.floor(d.getTime()/1000)*1000) / 60000);
+  } catch(e){ return null; }
+}
+// فرق الساعة بين توقيت الموقع وجهاز المستخدم بالدقائق (0 = لا فرق أو غير معروف)
+function prayerTzDiffMin(){
+  const tz = prayerLoc ? (prayerLoc.tz || '') : PRAYER_DEFAULT_TZ;
+  if(!tz) return 0;
+  const now = new Date();
+  const loc = tzOffsetMin(tz, now);
+  if(loc === null) return 0;
+  return loc - (-now.getTimezoneOffset());
+}
+// الوقت المدني الحالي في موقع الصلاة (يُستعمل لاختيار اليوم وتحديد الصلاة الحالية والعد التنازلي)
+// إن لم تُعرف المنطقة يُرجَع وقت الجهاز كما كان.
+function prayerLocalParts(){
+  const now = new Date();
+  const tz = prayerLoc ? (prayerLoc.tz || '') : PRAYER_DEFAULT_TZ;
+  const off = tz ? tzOffsetMin(tz, now) : null;
+  if(off === null) return {date: now, h: now.getHours(), m: now.getMinutes(), s: now.getSeconds()};
+  const t = new Date(now.getTime() + off*60000); // نقرأ حقول UTC فتكون هي الوقت المحلي للموقع
+  return {date: new Date(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()), h: t.getUTCHours(), m: t.getUTCMinutes(), s: t.getUTCSeconds()};
+}
+let _prayerTzMinKey = '';
+function updatePrayerTzWarning(){
+  const el = document.getElementById('prayer-tz-warn');
+  if(!el) return;
+  const now = new Date();
+  const key = currentLang+'|'+now.getHours()+':'+now.getMinutes()+'|'+(prayerLoc?prayerLoc.tz||'':'d');
+  if(key === _prayerTzMinKey) return;   // نحسب مرة كل دقيقة فقط
+  _prayerTzMinKey = key;
+  const diff = prayerTzDiffMin();
+  if(!diff){ el.style.display = 'none'; el.textContent = ''; return; }
+  const a = Math.abs(diff), hh = Math.floor(a/60), mm = a%60;
+  const amt = hh + (mm ? ':' + String(mm).padStart(2,'0') : '');
+  const place = prayerLoc ? prayerLoc.name : 'نزيب - غازي عنتاب';
+  const ahead = diff > 0; // توقيت الموقع متقدم على الجهاز
+  const lang = currentLang;
+  el.textContent = lang === 'en'
+    ? `ℹ️ Your device clock differs from the local time of ${place} by ${amt} h (${ahead?'location is ahead':'location is behind'}). Prayer times, "now" and the countdown follow ${place}'s time, not your device's. Tap "My location" if you are elsewhere.`
+    : lang === 'tr'
+    ? `ℹ️ Cihaz saatiniz ${place} yerel saatinden ${amt} saat farklı (${ahead?'konum ileride':'konum geride'}). Vakitler, "şimdi" ve geri sayım cihazınıza değil ${place} saatine göre hesaplanır. Başka yerdeyseniz «Konumum»a dokunun.`
+    : `ℹ️ ساعة جهازك تختلف عن توقيت ${place} بمقدار ${amt} ساعة (${ahead?'توقيت الموقع أسبق':'توقيت الموقع أبطأ'}). الأوقات و«الآن» والعدّ التنازلي تُحسب بتوقيت ${place} لا بساعة جهازك. إن كنتَ في مكان آخر فاضغط «موقعي».`;
+  el.style.display = 'block';
 }
 
 function setPrayerNote(){
@@ -4521,13 +4851,28 @@ function setPrayerNote(){
   if(!noteEl) return;
   if(prayerLoc){
     if(cityEl) cityEl.textContent = prayerLoc.name;
-    noteEl.textContent = `* أوقات ${prayerLoc.name} — aladhan.com (طريقة الحساب: ${prayerLoc.methodName})` +
-      (prayerStale ? ' — تعذّر التحديث؛ تُعرض آخر أوقات محفوظة وقد تختلف دقيقة أو دقيقتين' : '');
+    if(prayerLoc.isDefault && !prayerStale && !prayerTableForLoc && !lookupSavedPrayer(prayerLocalParts().date)){
+      { const yy = prayerLocalParts().date.getFullYear();
+        noteEl.textContent = prayerTableHasYear(yy)
+          ? `* جدول نزيب - غازي عنتاب لعام ${yy} (يُحدَّث من aladhan تلقائياً عند توفر اتصال)`
+          : `* لا يوجد جدول ثابت لعام ${yy}؛ تُعرض أوقات تقريبية من جدول 2026 (يُحدَّث من aladhan تلقائياً عند توفر اتصال)`; }
+      return;
+    }
+    if(prayerTableForLoc){
+      if(cityEl) cityEl.textContent = 'نزيب - غازي عنتاب';
+      noteEl.textContent = prayerLoc.isDefault
+        ? `⚠ لا يوجد جدول ثابت لعام ${prayerLocalParts().date.getFullYear()} ولا اتصال لجلب الأوقات؛ تُعرض أوقات تقريبية من جدول 2026 وقد تختلف بضع دقائق. اتصل بالإنترنت لتحديثها.`
+        : `⚠ لا توجد أوقات محفوظة لـ ${prayerLoc.name} ولا اتصال لجلبها؛ تُعرض مؤقتاً أوقات جدول نزيب - غازي عنتاب وقد تختلف كثيراً عن موقعك. اتصل بالإنترنت لتحديثها.`;
+    } else {
+      noteEl.textContent = `* أوقات ${prayerLoc.name} — aladhan.com (طريقة الحساب: ${prayerLoc.methodName})` +
+        (prayerStale ? ` — تعذّر التحديث؛ تُعرض أقرب أوقات محفوظة${prayerStaleFrom ? ' (ليوم ' + prayerStaleFrom + ')' : ''} وقد تختلف عن اليوم` : '');
+    }
   } else {
     if(cityEl) cityEl.textContent = 'نزيب - غازي عنتاب';
     const y = new Date().getFullYear();
-    noteEl.textContent = '* جدول نزيب - غازي عنتاب لعام 2026' +
-      (y !== 2026 ? ' (تقريبي لهذا العام — اضغط «موقعي» للحصول على أوقات دقيقة)' : '');
+    noteEl.textContent = prayerTableHasYear(y)
+      ? `* جدول نزيب - غازي عنتاب لعام ${y}`
+      : `* جدول نزيب - غازي عنتاب (تقريبي لعام ${y} من جدول 2026 — اضغط «موقعي» للحصول على أوقات دقيقة)`;
   }
 }
 
@@ -4548,7 +4893,7 @@ async function resolvePrayerLocation(lat, lon){
 }
 
 function savePrayerLoc(){
-  try { localStorage.setItem('zadi_prayer_loc2', JSON.stringify(prayerLoc)); } catch(e){}
+  try { safeLSSet('zadi_prayer_loc2', JSON.stringify(prayerLoc)); } catch(e){}
 }
 
 async function detectPrayerLocation(){
@@ -4571,6 +4916,7 @@ async function detectPrayerLocation(){
         await fetchPrayerMonth(loc, now.getFullYear(), now.getMonth()+1);
         prayerLoc = loc;
         prayerStale = false;
+        prayerTableForLoc = false;
         prayerLastKnown = null;
         savePrayerLoc();
         setPrayerNote();
@@ -4593,7 +4939,7 @@ async function detectPrayerLocation(){
 
 function loadSavedPrayerLocation(){
   try {
-    const saved = localStorage.getItem('zadi_prayer_loc2');
+    const saved = safeLSGet('zadi_prayer_loc2');
     if(saved){
       const loc = JSON.parse(saved);
       if(loc && typeof loc.lat === 'number' && typeof loc.lon === 'number' && loc.method){
@@ -4604,7 +4950,7 @@ function loadSavedPrayerLocation(){
       }
     }
     // ترحيل من الصيغة القديمة (كانت تُحفظ ليوم واحد وبطريقة ديانت لأي بلد)
-    const old = localStorage.getItem('zadi_prayer_loc');
+    const old = safeLSGet('zadi_prayer_loc');
     if(old){
       const o = JSON.parse(old);
       localStorage.removeItem('zadi_prayer_loc');
@@ -4613,6 +4959,15 @@ function loadSavedPrayerLocation(){
           prayerLoc = loc; savePrayerLoc(); setPrayerNote(); ensurePrayerCalendar();
         });
       }
+    }
+  } catch(e) {}
+  // بعد نهاية جدول 2026 (من 20 ديسمبر 2026 للتحضير لشهر يناير): من لم يحفظ موقعاً يُجلب له نزيب من aladhan
+  // ويُحفظ شهرياً للعمل دون اتصال. الموقع الافتراضي لا يُحفظ كموقع للمستخدم (isDefault).
+  try {
+    const t = new Date();
+    if(!prayerLoc && (t.getFullYear() > 2026 || (t.getFullYear() === 2026 && t.getMonth() === 11 && t.getDate() >= 20))){
+      prayerLoc = {lat:37.0117, lon:37.7937, name:'نزيب - غازي عنتاب', method:13, methodName:'ديانت (تركيا)', tz:'Europe/Istanbul', isDefault:true};
+      ensurePrayerCalendar();
     }
   } catch(e) {}
   setPrayerNote();
@@ -4625,10 +4980,11 @@ function startPrayer(){
 }
 
 function renderPrayers(){
-  const times=calcPrayerTimes();
-  const now=new Date();
-  if(prayerLoc && prayerEnsureDay!==now.getDate()){ prayerEnsureDay=now.getDate(); ensurePrayerCalendar(); }
-  const nowMin=now.getHours()*60+now.getMinutes();
+  const L=prayerLocalParts();           // الوقت في موقع الصلاة لا في ساعة الجهاز
+  const times=calcPrayerTimes(L.date);
+  if(prayerLoc && prayerEnsureDay!==L.date.getDate()){ prayerEnsureDay=L.date.getDate(); ensurePrayerCalendar(); }
+  const nowMin=L.h*60+L.m;
+  updatePrayerTzWarning();
   const el=document.getElementById('prayer-list');
   if(!el) return;
   
@@ -4664,7 +5020,7 @@ function renderPrayers(){
   const nxtMin=nxt.h*60+nxt.m;
   let diffMin=nxtMin-nowMin;
   if(diffMin<0) diffMin+=24*60;
-  const diffSec=diffMin*60-now.getSeconds();
+  const diffSec=diffMin*60-L.s;
   const h=Math.floor(diffSec/3600),m=Math.floor((diffSec%3600)/60),s=diffSec%60;
   const countdown_el=document.getElementById('prayer-countdown');
   if(countdown_el) countdown_el.textContent=`${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
@@ -4676,7 +5032,7 @@ function renderPrayers(){
 // المصدر الأساسي: تقويم أم القرى عبر Intl (دقيق ومعتمد رسمياً في السعودية)،
 // والاحتياطي: التقويم الحسابي (قد يخالف يوماً). ويمكن للمستخدم تعديل ±يومين حسب رؤية الهلال في بلده.
 let hijriOffsetDays = 0;
-try { hijriOffsetDays = Math.max(-2, Math.min(2, parseInt(localStorage.getItem('zadi_hijri_offset')||'0',10) || 0)); } catch(e){}
+try { hijriOffsetDays = Math.max(-2, Math.min(2, parseInt(safeLSGet('zadi_hijri_offset')||'0',10) || 0)); } catch(e){}
 let _hijriFmt = null;
 try { _hijriFmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}); } catch(e){}
 
@@ -4711,7 +5067,7 @@ function gregorianToHijri(year, month, day) {
 
 function adjustHijri(delta){
   hijriOffsetDays = Math.max(-2, Math.min(2, hijriOffsetDays + delta));
-  try { localStorage.setItem('zadi_hijri_offset', String(hijriOffsetDays)); } catch(e){}
+  try { safeLSSet('zadi_hijri_offset', String(hijriOffsetDays)); } catch(e){}
   renderCalendar();
   renderEvents();
 }
@@ -4777,7 +5133,7 @@ function renderEvents(){
         <div class="event-name">${f.name}</div>
         <div class="event-date">${f.desc}</div>
       </div>
-      <div class="event-days ${soon?'soon':''}">${days===0?'اليوم!':days+' يوم'}</div>
+      <div class="event-days ${soon?'soon':''}">${days===0?'اليوم!':(days>=999?'—':days+' يوم')}</div>
     </div>`;
   }).join('') + `<div style="font-size:0.72rem;color:var(--text3);text-align:center;margin-top:10px;line-height:1.7;">التواريخ بحسب تقويم أم القرى، وقد تختلف يوماً عن رؤية الهلال في بلدك — يمكنك التعديل بـ ± في صفحة الصلاة. ليلة القدر لا يُجزم بتعيينها.</div>`;
 }
@@ -4792,13 +5148,14 @@ function getNisabInfo(panel){
     const typed = +(document.getElementById('z-sp-'+panel)||{}).value || 0;
     const pTry = typed ? zakatToTry(typed, cur) : (exRates.silver_try || 0);
     if(!pTry) return {ok:false, msg:'أدخل سعر غرام الفضة لحساب النصاب'};
-    return {ok:true, mode, grams:595, nisabTry:595*pTry, live: !typed && !!exRates._silverLive};
+    return {ok:true, mode, grams:595, nisabTry:595*pTry, live: !typed && rateFresh(exRates._silverAt)};
   }
-  return {ok:true, mode:'gold', grams:85, nisabTry:85*(exRates.gold24_try||0), live:!!exRates._goldLive};
+  return {ok:true, mode:'gold', grams:85, nisabTry:85*(exRates.gold24_try||0), live:rateFresh(exRates._goldAt)};
 }
 function nisabLabel(info, cur){
   const metal = info.mode==='silver' ? `${info.grams} غ فضة` : `${info.grams} غ ذهب`;
-  return zakatFmtMoney(info.nisabTry,cur)+' ('+metal+')'+(info.live?'':' — تقديري');
+  return zakatFmtMoney(info.nisabTry,cur)+' ('+metal+')'+(info.live?'':' — تقديري')+
+    ((cur!=='TRY' && !rateFresh(exRates._liveAt))?' — ⚠ سعر الصرف تقديري':'');
 }
 function onNisabModeChange(panel){
   const mode = (document.getElementById('z-nisab-'+panel)||{}).value;
@@ -4814,14 +5171,20 @@ function onNisabModeChange(panel){
   }
 }
 
+// قراءة مبلغ من حقل: أرقام منتهية وغير سالبة فقط (القيم السالبة أو غير الصحيحة تُعدّ 0)
+function zNum(id){
+  const el=document.getElementById(id);
+  const v=el?parseFloat(el.value):NaN;
+  return (Number.isFinite(v)&&v>0)?v:0;
+}
 function calcMal(){
   const cur=getZakatCurrency('z-cur-mal');
-  const cash=+document.getElementById('z-cash').value||0;
-  const goldV=+document.getElementById('z-gold-val').value||0;
-  const silver=+document.getElementById('z-silver').value||0;
-  const profits=+document.getElementById('z-profits').value||0;
-  const debtsOn=+document.getElementById('z-debts-on').value||0;
-  const debtsOwe=+document.getElementById('z-debts-owe').value||0;
+  const cash=zNum('z-cash');
+  const goldV=zNum('z-gold-val');
+  const silver=zNum('z-silver');
+  const profits=zNum('z-profits');
+  const debtsOn=zNum('z-debts-on');
+  const debtsOwe=zNum('z-debts-owe');
   const totalInCur=cash+goldV+silver+profits+debtsOn-debtsOwe;
   const total=zakatToTry(totalInCur,cur); // بالليرة التركية للمقارنة بالنصاب
   const info=getNisabInfo('mal');
@@ -4842,9 +5205,10 @@ function calcMal(){
 }
 function calcGold(){
   const cur=getZakatCurrency('z-cur-gold');
-  const w=+document.getElementById('z-gold-w').value||0;
-  const k=+document.getElementById('z-gold-karat').value||22;
-  const priceInCur=+document.getElementById('z-gold-price').value||zakatFromTry(exRates.gold24_try||0,cur);
+  const w=zNum('z-gold-w');
+  const kRaw=+document.getElementById('z-gold-karat').value;
+  const k=(Number.isFinite(kRaw)&&kRaw>0)?Math.min(24,kRaw):22;
+  const priceInCur=zNum('z-gold-price')||zakatFromTry(exRates.gold24_try||0,cur);
   const pure=w*(k/24);
   const nisabG=85;
   const wajib=pure>=nisabG;
@@ -4854,16 +5218,17 @@ function calcGold(){
   document.getElementById('r-pure').textContent=pure.toFixed(2)+' غ';
   document.getElementById('r-gold-nisab').textContent='85 غ';
   document.getElementById('r-gold-wajib').textContent=wajib?'✅ نعم (بشرط مرور حول كامل)':'❌ لا';
-  document.getElementById('r-gold-val').textContent=zakatFmtMoney(valueTry,cur);
+  document.getElementById('r-gold-val').textContent=zakatFmtMoney(valueTry,cur)+
+    ((!rateFresh(exRates._goldAt)||(cur!=='TRY'&&!rateFresh(exRates._liveAt)))?' — ⚠ سعر تقديري':'');
   document.getElementById('r-gold-zakat').textContent=zakatFmtMoney(zakatTry,cur);
   document.getElementById('gold-result').classList.add('show');
 }
 function calcTrade(){
   const cur=getZakatCurrency('z-cur-trade');
-  const goods=+document.getElementById('z-goods').value||0;
-  const recv=+document.getElementById('z-recv').value||0;
-  const cash=+document.getElementById('z-cash-t').value||0;
-  const debts=+document.getElementById('z-trade-debts').value||0;
+  const goods=zNum('z-goods');
+  const recv=zNum('z-recv');
+  const cash=zNum('z-cash-t');
+  const debts=zNum('z-trade-debts');
   const totalInCur=goods+recv+cash;
   const baseInCur=totalInCur-debts;
   const totalTry=zakatToTry(totalInCur,cur);
@@ -4947,19 +5312,23 @@ function refreshZakatGoldPrice(){
 // ==================== KHATMA ====================
 async function loadKhatma(){
   const d=await dbGet('khatma','data');
-  if(d){
-    document.getElementById('k-current').value=d.current||'';
-    document.getElementById('k-daily').value=d.daily||'';
+  if(isPlainObj(d)){
+    const c=Number(d.current), dl=Number(d.daily);
+    document.getElementById('k-current').value=(Number.isFinite(c)&&c>0)?Math.min(604,Math.floor(c)):'';
+    document.getElementById('k-daily').value=(Number.isFinite(dl)&&dl>0)?Math.floor(dl):'';
   }
   updateKhatma();
 }
 async function saveKhatma(){
-  const cur=+document.getElementById('k-current').value||0;
-  const daily=+document.getElementById('k-daily').value||0;
-  await dbSet('khatma','data',{current:cur,daily:daily});
+  const cur=Math.max(0,Math.min(604,Math.floor(+document.getElementById('k-current').value||0)));
+  const daily=Math.max(0,Math.floor(+document.getElementById('k-daily').value||0));
+  const ok=await dbSet('khatma','data',{current:cur,daily:daily});
   // Feedback
   const btn=document.querySelector('#page-khatma .btn-calc');
-  btn.textContent='✅ تم الحفظ!';setTimeout(()=>{btn.textContent='💾 حفظ التقدم';},2000);
+  if(btn){
+    btn.textContent=ok?'✅ تم الحفظ!':'⚠ تعذّر الحفظ، أعد المحاولة';
+    setTimeout(()=>{btn.textContent='💾 حفظ التقدم';},2000);
+  }
 }
 function updateKhatma(){
   const cur=Math.max(0,Math.min(604,+document.getElementById('k-current').value||0));
@@ -5072,15 +5441,24 @@ async function initApp(){
   // Hide splash after max 2.5s no matter what
   const splashTimer = setTimeout(hideSplash, 2500);
 
+  let dbInTime = true;
   try {
     await Promise.race([
       openDB(),
       new Promise((_,rej)=>setTimeout(()=>rej(new Error('DB timeout')),3000))
     ]);
-    await loadAthkar();
-    await loadTasbih();
   } catch(e) {
-    console.warn('DB init error (non-fatal):', e);
+    dbInTime = false;
+    console.warn('DB init slow/failed (non-fatal):', e);
+  }
+  if(dbInTime){
+    try { await loadAthkar(); } catch(e) { console.warn('loadAthkar error (non-fatal):', e); }
+    try { await loadTasbih(); } catch(e) { console.warn('loadTasbih error (non-fatal):', e); }
+  } else {
+    // القاعدة بطيئة: اعرض الأذكار بحالة فارغة الآن، ثم حمّل البيانات المحفوظة متى أصبحت القاعدة جاهزة
+    try { ATHKAR_TYPES.forEach(t=>renderAthkar(t)); updateAthkarProgress(); } catch(e) {}
+    loadAthkar().catch(e=>console.warn('late loadAthkar error',e));
+    loadTasbih().catch(e=>console.warn('late loadTasbih error',e));
   }
 
   renderCalendar();
@@ -5093,29 +5471,25 @@ async function initApp(){
   if(firstOpt) setTasbih(0, firstOpt);
   initTasbihTouch();
 
-  // Fetch exchange rates
-  fetchExchangeRates();
-
   // Hide splash now (earlier than the safety timer)
   clearTimeout(splashTimer);
   setTimeout(hideSplash, 800);
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  // Show default rates immediately before any async ops
-  renderExRates();
   initApp();
 });
 
-// ==================== EXCHANGE RATES ====================
-// أسعار افتراضية تُعرض فوراً (يونيو 2026)
+// ==================== LIVE RATES (تستعملها حاسبة الزكاة فقط) ====================
+// أسعار افتراضية حتى يُجلب السعر الحي. تُعدّ "حيّة" فقط إذا جُلبت خلال آخر 30 دقيقة
+const RATE_FRESH_MS = 30*60*1000;
+function rateFresh(ts){ return !!ts && (Date.now() - ts) < RATE_FRESH_MS; }
 let exRates = {
   usd_try:    46.3,   // 1 دولار = 46.3 ليرة تركية
   eur_try:    50.1,   // 1 يورو = 50.1 ليرة تركية
-  sar_try:    12.35,  // 1 ريال سعودي = 12.35 ليرة تركية (الريال مربوط بالدولار 3.75)
   syp_try:    315,    // 1 ليرة تركية = 315 ليرة سورية
   gold24_try: 6620,   // سعر غرام الذهب عيار 24 بالليرة التركية (تقديري حتى يُجلب السعر الحي)
-  silver_try: 0       // سعر غرام الفضة بالليرة (0 = غير متوفر حتى يُجلب أو يُدخل يدوياً)
+  silver_try: 0       // سعر غرام الفضة بالليرة (0 = غير متوفر حتى يُجلب)
 };
 
 async function fetchUsdTryData() {
@@ -5126,13 +5500,14 @@ async function fetchUsdTryData() {
     ]);
     if (res.ok) {
       const obj = await res.json();
-      if (obj.rates && obj.rates.TRY) {
-        exRates.usd_try = obj.rates.TRY;
-        const usdSyp = obj.rates.SYP || (exRates.syp_try * exRates.usd_try);
-        exRates.syp_try = usdSyp / obj.rates.TRY;
-        if (obj.rates.EUR) exRates.eur_try = obj.rates.TRY / obj.rates.EUR;
-        exRates.sar_try = obj.rates.TRY / (obj.rates.SAR || 3.75);
-        exRates._live = true;
+      const tryR = obj && obj.rates ? Number(obj.rates.TRY) : NaN;
+      if (Number.isFinite(tryR) && tryR > 0) {
+        const sypR = Number(obj.rates.SYP), eurR = Number(obj.rates.EUR);
+        const usdSyp = (Number.isFinite(sypR) && sypR > 0) ? sypR : (exRates.syp_try * exRates.usd_try);
+        exRates.usd_try = tryR;
+        exRates.syp_try = usdSyp / tryR;
+        if (Number.isFinite(eurR) && eurR > 0) exRates.eur_try = tryR / eurR;
+        exRates._liveAt = Date.now();
         return true;
       }
     }
@@ -5148,11 +5523,12 @@ async function fetchGoldData() {
     ]);
     if (res.ok) {
       const obj = await res.json();
-      if (obj && obj.price) {
+      const price = obj ? Number(obj.price) : NaN;
+      if (Number.isFinite(price) && price > 0) {
         // obj.price = سعر أونصة (troy oz) واحدة بالدولار
-        const pricePerGram = obj.price / 31.1035;
-        exRates.gold24_try = pricePerGram * exRates.usd_try;
-        exRates._goldLive = true;
+        exRates.gold24_try = (price / 31.1035) * exRates.usd_try;
+        // لا يُعدّ حيّاً إلا إذا كان سعر الدولار/الليرة المستخدم في التحويل حديثاً أيضاً
+        if (rateFresh(exRates._liveAt)) exRates._goldAt = Date.now();
         return true;
       }
     }
@@ -5168,9 +5544,10 @@ async function fetchSilverData() {
     ]);
     if (res.ok) {
       const obj = await res.json();
-      if (obj && obj.price) {
-        exRates.silver_try = (obj.price / 31.1035) * exRates.usd_try;
-        exRates._silverLive = true;
+      const price = obj ? Number(obj.price) : NaN;
+      if (Number.isFinite(price) && price > 0) {
+        exRates.silver_try = (price / 31.1035) * exRates.usd_try;
+        if (rateFresh(exRates._liveAt)) exRates._silverAt = Date.now();
         return true;
       }
     }
@@ -5179,227 +5556,46 @@ async function fetchSilverData() {
 }
 
 async function fetchExchangeRates() {
-  // عرض الأسعار الافتراضية فوراً بدون انتظار
-  renderExRates();
-
-  // ثم حاول جلب أسعار حقيقية من عدة مصادر
   await fetchUsdTryData();
   await fetchGoldData();
   await fetchSilverData();
-
-  renderExRates();
 }
-
-async function manualRefreshExchange() {
-  const btn = document.getElementById('btn-refresh-exchange');
-  if (btn.disabled) return;
-  btn.disabled = true;
-  btn.classList.add('spinning');
-  await fetchUsdTryData();
-  renderExRates();
-  btn.classList.remove('spinning');
-  btn.disabled = false;
-}
-
-async function openSarraf() {
-  const btn = document.getElementById('btn-sarraf');
-  const sub = document.getElementById('sarraf-sub');
-  if (btn.classList.contains('spinning')) return;
-  btn.classList.add('spinning');
-  sub.textContent = 'جاري المحاولة...';
-
-  // نحاول أولاً جلب الصفحة مباشرة لاستخراج الأسعار (يعمل فقط إذا سمح الموقع بذلك CORS)
-  let fetched = false;
-  try {
-    const res = await Promise.race([
-      fetch('https://ilkerdoviz.com/', { mode: 'cors' }),
-      new Promise((_,rej) => setTimeout(()=>rej('timeout'), 4000))
-    ]);
-    if (res && res.ok) {
-      const html = await res.text();
-      // الأسعار تُعرض عبر خدمة خارجية مضمّنة بإطار iframe، لذلك لا يمكن استخراجها من الصفحة الخام حالياً
-      fetched = false;
-    }
-  } catch(e) {
-    fetched = false;
-  }
-
-  btn.classList.remove('spinning');
-  sub.textContent = 'الأسعار المحلية';
-
-  if (!fetched) {
-    // فتح الموقع مباشرة لعرض الأسعار الحية
-    window.open('https://ilkerdoviz.com/', '_blank');
-  }
-}
-
-async function openSafirGold() {
-  const btn = document.getElementById('btn-safir-gold');
-  const sub = document.getElementById('safir-sub');
-  if (btn.classList.contains('spinning')) return;
-  btn.classList.add('spinning');
-  sub.textContent = 'جاري المحاولة...';
-
-  // نحاول أولاً جلب الصفحة مباشرة لاستخراج الأسعار (يعمل فقط إذا سمح الموقع بذلك CORS)
-  let fetched = false;
-  try {
-    const res = await Promise.race([
-      fetch('https://www.safirgold.com/', { mode: 'cors' }),
-      new Promise((_,rej) => setTimeout(()=>rej('timeout'), 4000))
-    ]);
-    if (res && res.ok) {
-      const html = await res.text();
-      // الموقع يعرض الأسعار عبر جافاسكربت ديناميكي، لذلك لا يمكن استخراجها من الصفحة الخام حالياً
-      fetched = false;
-    }
-  } catch(e) {
-    fetched = false;
-  }
-
-  btn.classList.remove('spinning');
-  sub.textContent = 'الأسعار المحلية';
-
-  if (!fetched) {
-    // فتح الموقع مباشرة لعرض الأسعار الحية
-    window.open('https://www.safirgold.com/', '_blank');
-  }
-}
-
-
-
-// ==================== EXCHANGE RATE HELPERS (4 currencies) ====================
-const EX_CUR_INFO = {
-  try: { flag:'🇹🇷', name:'ليرة تركية',  sym:'₺',   code:'TRY' },
-  usd: { flag:'🇺🇸', name:'دولار أمريكي', sym:'$',   code:'USD' },
-  eur: { flag:'🇪🇺', name:'يورو',         sym:'€',   code:'EUR' },
-  sar: { flag:'🇸🇦', name:'ريال سعودي',   sym:'ر.س', code:'SAR' },
-  syp: { flag:'🇸🇾', name:'ليرة سورية',  sym:'ل.س', code:'SYP' }
-};
-// يحوّل أي مبلغ من عملة معيّنة إلى ليرة تركية (وحدة الحساب الوسيطة)
-function exToTry(amount, cur){
-  if(!amount) return 0;
-  switch(cur){
-    case 'usd': return amount * (exRates.usd_try||46.3);
-    case 'eur': return amount * (exRates.eur_try||50.1);
-    case 'sar': return amount * (exRates.sar_try||12.35);
-    case 'syp': return amount / (exRates.syp_try||315);
-    default:    return amount; // try
-  }
-}
-// يحوّل من ليرة تركية إلى أي عملة أخرى
-function exFromTry(amountTry, cur){
-  if(!amountTry) return 0;
-  switch(cur){
-    case 'usd': return amountTry / (exRates.usd_try||46.3);
-    case 'eur': return amountTry / (exRates.eur_try||50.1);
-    case 'sar': return amountTry / (exRates.sar_try||12.35);
-    case 'syp': return amountTry * (exRates.syp_try||315);
-    default:    return amountTry; // try
-  }
-}
-function exFmt(amount, cur){
-  const decimals = (cur==='syp') ? 0 : 2;
-  const num = amount.toLocaleString('ar-SA', { minimumFractionDigits:decimals, maximumFractionDigits:decimals });
-  return num + ' ' + EX_CUR_INFO[cur].sym;
-}
-
-function setExchangeBase(){
-  renderExRates();
-}
-
-function renderExRates() {
-  const usd = exRates.usd_try;
-
-  const lbl = document.getElementById('rate-source-label');
-  if (lbl) lbl.textContent = exRates._live ? 'أسعار مباشرة' : 'أسعار تقريبية';
-
-  // العملة المحلية المختارة من القائمة المنسدلة
-  const baseSel = document.getElementById('ex-base-currency');
-  const base = baseSel ? baseSel.value : 'try';
-  const baseTry = exToTry(1, base); // قيمة وحدة واحدة من العملة المحلية بالليرة التركية
-
-  const grid = document.getElementById('ex-rate-grid');
-  if (grid) {
-    grid.innerHTML = '';
-    Object.keys(EX_CUR_INFO).forEach(cur=>{
-      if(cur === base) return; // لا تعرض العملة المحلية بالنسبة لنفسها
-      const info = EX_CUR_INFO[cur];
-      // كم من "cur" يساوي 1 وحدة من العملة المحلية "base"
-      const rate = exFromTry(baseTry, cur);
-      const card = document.createElement('div');
-      card.className = 'ex-card';
-      card.innerHTML = `<div><div class="ex-name">${info.flag} ${info.name}</div><div class="ex-sub">${info.code}</div></div><div class="ex-val">${exFmt(rate, cur)}</div>`;
-      grid.appendChild(card);
-    });
-  }
-
-  const now = new Date();
-  document.getElementById('ex-last-update').textContent = 'آخر تحديث: ' + now.toLocaleTimeString('ar-SA');
-  renderSypList();
-  convertCurrency();
-}
-
-function renderSypList() {
-  const el = document.getElementById('syp-price-list');
-  if (!el) return;
-  const fmt = (n, d) => n.toLocaleString('ar-SA', { minimumFractionDigits:d, maximumFractionDigits:d });
-  const rows = [
-    ['🇺🇸 1 دولار أمريكي', fmt(exFromTry(exToTry(1,'usd'),'syp'), 0) + ' ل.س'],
-    ['🇹🇷 1 ليرة تركية',   fmt(exFromTry(1,'syp'), 2) + ' ل.س'],
-    ['🇸🇾 1000 ليرة سورية', fmt(exFromTry(exToTry(1000,'syp'),'usd'), 4) + ' $'],
-    ['🇸🇾 1000 ليرة سورية', fmt(exFromTry(exToTry(1000,'syp'),'try'), 4) + ' ₺']
-  ];
-  el.innerHTML = rows.map(r => `<div class="convert-item"><span style="color:var(--text3)">${r[0]}</span><span class="result-value">${r[1]}</span></div>`).join('');
-}
-
-function convertCurrency() {
-  const amount = parseFloat(document.getElementById('ex-amount').value) || 0;
-  const from = document.getElementById('ex-from').value;
-  if (!amount || amount <= 0) {
-    document.getElementById('convert-results').style.display = 'none';
-    return;
-  }
-  document.getElementById('convert-results').style.display = 'block';
-
-  const inTry = exToTry(amount, from);
-
-  Object.keys(EX_CUR_INFO).forEach(cur=>{
-    const row = document.getElementById('cv-row-'+cur);
-    const valEl = document.getElementById('cv-'+cur);
-    if (cur === from) { if(row) row.style.display='none'; return; }
-    if(row) row.style.display='flex';
-    if(valEl) valEl.textContent = exFmt(exFromTry(inTry, cur), cur);
-  });
-}
-
-// Auto-refresh rates every 5 minutes
-setInterval(fetchExchangeRates, 5 * 60 * 1000);
 
 // ==================== AGE CALCULATOR ====================
 const DAYS_AR = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 
+// تحليل قيمة <input type="date"> كتاريخ محلي (وليس UTC) لتفادي انزياح اليوم في بعض المناطق الزمنية
+function parseLocalDate(v){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||''));
+  if(!m) return null;
+  const y=+m[1], mo=+m[2], d=+m[3];
+  const dt = new Date(y, mo-1, d);
+  return (dt.getFullYear()===y && dt.getMonth()===mo-1 && dt.getDate()===d) ? dt : null;
+}
+// فرق الأيام بين تاريخين تقويميين دون أثر التوقيت الصيفي
+function dayDiff(a, b){
+  return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()) - Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())) / 86400000);
+}
 function calcAge() {
-  const birthVal = document.getElementById('age-birth').value;
-  if (!birthVal) return;
-
-  const birth = new Date(birthVal);
+  const birth = parseLocalDate(document.getElementById('age-birth').value);
+  if (!birth) return;
   const toVal = document.getElementById('age-to').value;
-  const to = toVal ? new Date(toVal) : new Date();
+  let to = toVal ? parseLocalDate(toVal) : null;
+  if (!to) { const n = new Date(); to = new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
 
-  if (birth > to) return;
+  if (birth > to) { document.getElementById('age-result-wrap').style.display = 'none'; return; }
 
-  const diffMs = to - birth;
-  const totalDays = Math.floor(diffMs / 86400000);
+  const totalDays = dayDiff(birth, to);
   const totalWeeks = Math.floor(totalDays / 7);
-  const totalMonths = Math.floor(totalDays / 30.4375);
-  const totalHours = Math.floor(diffMs / 3600000);
+  const totalHours = totalDays * 24;
 
-  // Years, months, days
+  // Years, months, days (يوم 29 فبراير: يكتمل العمر في 1 مارس في السنوات غير الكبيسة)
   let y = to.getFullYear() - birth.getFullYear();
   let m = to.getMonth() - birth.getMonth();
   let d = to.getDate() - birth.getDate();
   if (d < 0) { m--; const prev = new Date(to.getFullYear(), to.getMonth(), 0); d += prev.getDate(); }
   if (m < 0) { y--; m += 12; }
+  const totalMonths = y * 12 + m;
 
   document.getElementById('age-y').textContent = y;
   document.getElementById('age-m').textContent = m;
@@ -5410,10 +5606,10 @@ function calcAge() {
   document.getElementById('age-total-h').textContent = totalHours.toLocaleString('ar-SA') + ' ساعة';
   document.getElementById('age-weekday').textContent = DAYS_AR[birth.getDay()];
 
-  // Next birthday
+  // Next birthday (من وُلد في 29 فبراير: يُحتسب 1 مارس في السنوات غير الكبيسة)
   const thisYear = new Date(to.getFullYear(), birth.getMonth(), birth.getDate());
   const nextBday = thisYear <= to ? new Date(to.getFullYear() + 1, birth.getMonth(), birth.getDate()) : thisYear;
-  const daysToNext = Math.ceil((nextBday - to) / 86400000);
+  const daysToNext = dayDiff(to, nextBday);
   document.getElementById('age-next').textContent = daysToNext === 0 ? '🎉 اليوم!' : 'بعد ' + daysToNext + ' يوم';
 
   // Hijri age estimate
@@ -5447,10 +5643,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==================== REMINDERS ====================
-let reminders = JSON.parse(localStorage.getItem('zadi_reminders') || '[]');
+let reminders = safeLSParse('zadi_reminders', [], isArr);
 
 function saveReminders() {
-  localStorage.setItem('zadi_reminders', JSON.stringify(reminders));
+  if(!safeLSSet('zadi_reminders', JSON.stringify(reminders))) showToast('⚠ تعذّر حفظ التذكيرات على هذا الجهاز');
 }
 
 function addReminder() {
@@ -5596,9 +5792,8 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// On app load: fetch rates and check reminders
+// On app load: check reminders
 window.addEventListener('DOMContentLoaded', () => {
-  fetchExchangeRates();
   setTimeout(checkRemindersOnOpen, 2500);
 });
 if('serviceWorker' in navigator){
@@ -5612,7 +5807,7 @@ const THEMES = ['green','ocean','purple','desert','rose','dark','orange'];
 
 function applyTheme(name) {
   document.documentElement.setAttribute('data-theme', name === 'green' ? '' : name);
-  localStorage.setItem('zadi_theme', name);
+  safeLSSet('zadi_theme', name);
   THEMES.forEach(t => {
     const el = document.getElementById('th-' + t);
     if (el) el.classList.toggle('active', t === name);
@@ -5625,7 +5820,7 @@ function applyTheme(name) {
 
 function openThemePanel() {
   document.getElementById('theme-panel').classList.add('show');
-  const cur = localStorage.getItem('zadi_theme') || 'green';
+  const cur = safeLSGet('zadi_theme') || 'green';
   THEMES.forEach(t => {
     const el = document.getElementById('th-' + t);
     if (el) el.classList.toggle('active', t === cur);
@@ -5640,7 +5835,7 @@ function closeThemePanel(e) {
 
 // تطبيق الثيم المحفوظ فور تحميل الصفحة
 (function() {
-  const saved = localStorage.getItem('zadi_theme');
+  const saved = safeLSGet('zadi_theme');
   if (saved && saved !== 'green') {
     document.documentElement.setAttribute('data-theme', saved);
     const colors = {ocean:'#0a1628',purple:'#120d1f',desert:'#1a1208',rose:'#1f0d12',dark:'#0a0a0a',orange:'#1a0d00'};
@@ -6037,7 +6232,7 @@ const HISN_DATA = [
         "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
         "source": "صحيح مسلم 2726",
         "grade": "صحيح في سياق الصباح",
-        "note": "للتنبيه فقط: ليس من ورد المساء في هذه الرواية."
+        "note": "ليس من ورد المساء في هذه الرواية."
       },
       {
         "text": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",
@@ -8342,6 +8537,7 @@ let audioSurahId = 0;
 let audioIsPlaying = false;
 let audioReciter = RECITERS[0];
 let audioProgressTimer = null;
+let audioRequestToken = 0; // يمنع استجابات ملفات الصوت القديمة من التأثير في التشغيل الجديد
 let audioAllRecitersList = [...RECITERS];
 
 // Build URL for a surah given reciter
@@ -8411,7 +8607,7 @@ function closeReaderPanel(e) {
 
 function selectReciter(id) {
   audioReciter = RECITERS.find(r=>r.id===id) || RECITERS[0];
-  localStorage.setItem('zadi_reciter', id);
+  safeLSSet('zadi_reciter', id);
   document.getElementById('reader-panel').classList.remove('show');
   // Update player bar
   document.getElementById('ap-reader-name').textContent = audioReciter.name + ' — ' + audioReciter.style;
@@ -8613,11 +8809,6 @@ function buildUrlList(surahId, reciter) {
       `https://server6.mp3quran.net/alhajjaj/${n3}.mp3`,
       `https://server8.mp3quran.net/alhajjaj/${n3}.mp3`,
     ],
-    'ar.saadghamdi': [
-      `https://server6.mp3quran.net/ghamdi/${n3}.mp3`,
-      `https://cdn.islamic.network/quran/audio-surah/128/ar.saadalghamdi/${surahId}.mp3`,
-      `https://server8.mp3quran.net/ghamdi/${n3}.mp3`,
-    ],
   };
 
   // إذا وجدنا قائمة مخصصة للمقرئ أرجعها مباشرة
@@ -8635,106 +8826,114 @@ function buildUrlList(surahId, reciter) {
 }
 
 function playAudio(surahId) {
-  audioSurahId = surahId;
+  if(!Number.isInteger(Number(surahId)) || surahId < 1 || surahId > 114) return;
+  surahId = Number(surahId);
   const meta = SURAH_META[surahId-1];
+  if(!meta) { showToast('تعذر تحديد السورة'); return; }
   const urls = buildUrlList(surahId, audioReciter);
+  const token = ++audioRequestToken;
   let urlIndex = 0;
 
-  // Stop existing
+  // أوقف أي محاولة أو تشغيل سابق، بما في ذلك مؤقتات الانتقال بين المصادر.
   if(audioObj) {
     audioObj.pause();
-    audioObj.oncanplay = null;
-    audioObj.onerror = null;
-    audioObj.ontimeupdate = null;
-    audioObj.onended = null;
+    audioObj.removeAttribute('src');
+    audioObj.load();
     audioObj = null;
-    clearInterval(audioProgressTimer);
   }
+  clearInterval(audioProgressTimer);
 
-  // Update UI
   const bar = document.getElementById('audio-player-bar');
-  bar.classList.add('show');
+  if(bar) bar.classList.add('show');
   document.getElementById('ap-surah-name').textContent = 'سورة ' + meta.name;
-  document.getElementById('ap-reader-name').textContent = audioReciter.emoji + ' ' + audioReciter.name;
-  document.getElementById('ap-play-btn').textContent = '⏸';
+  document.getElementById('ap-reader-name').textContent = audioReciter.emoji + ' ' + audioReciter.name + ' — ' + audioReciter.style;
+  document.getElementById('ap-play-btn').textContent = '⏳';
   document.getElementById('ap-progress-fill').style.width = '0%';
   document.getElementById('ap-time-cur').textContent = '0:00';
   document.getElementById('ap-time-dur').textContent = '...';
   const audioBtn = document.getElementById('qhdr-audio-btn');
-  if(audioBtn) audioBtn.textContent = '⏸ إيقاف';
+  if(audioBtn) audioBtn.textContent = '⏳ تحميل';
   audioIsPlaying = true;
+  audioSurahId = surahId;
+
+  function failAll() {
+    if(token !== audioRequestToken) return;
+    audioObj = null;
+    audioIsPlaying = false;
+    document.getElementById('ap-play-btn').textContent = '▶';
+    if(audioBtn) audioBtn.textContent = '▶ استمع';
+    document.getElementById('ap-time-dur').textContent = '—';
+    showToast('تعذّر تشغيل تلاوة هذا القارئ حالياً؛ تحقق من الإنترنت أو جرّب قارئاً آخر');
+  }
 
   function tryNextUrl() {
-    if(urlIndex >= urls.length) {
-      showToast('تعذّر تشغيل الصوت — تحقق من الاتصال بالإنترنت');
-      audioIsPlaying = false;
-      document.getElementById('ap-play-btn').textContent = '▶';
-      if(audioBtn) audioBtn.textContent = '▶ استمع';
-      return;
-    }
-
+    if(token !== audioRequestToken) return;
+    if(urlIndex >= urls.length) { failAll(); return; }
     const url = urls[urlIndex++];
     const el = new Audio();
-    el.preload = 'auto';
-
-    // Timeout: if no response in 8s, try next
+    el.preload = 'metadata';
+    let settled = false;
     const timeout = setTimeout(() => {
-      if(audioObj !== el) {
-        el.oncanplay = null;
-        el.onerror = null;
-        el.src = '';
-        tryNextUrl();
-      }
-    }, 8000);
+      if(token !== audioRequestToken || settled) return;
+      settled = true;
+      el.oncanplay = el.onerror = null;
+      el.pause(); el.removeAttribute('src'); el.load();
+      tryNextUrl();
+    }, 12000);
 
-    el.oncanplay = () => {
+    el.oncanplay = async () => {
+      if(token !== audioRequestToken || settled) return;
+      settled = true;
       clearTimeout(timeout);
       audioObj = el;
-      attachHandlers();
-      el.play().catch(() => { tryNextUrl(); });
+      el.onloadedmetadata = () => {
+        if(token === audioRequestToken) document.getElementById('ap-time-dur').textContent = formatTime(el.duration);
+      };
+      el.ontimeupdate = () => {
+        if(token !== audioRequestToken || !el.duration) return;
+        document.getElementById('ap-progress-fill').style.width = ((el.currentTime / el.duration) * 100) + '%';
+        document.getElementById('ap-time-cur').textContent = formatTime(el.currentTime);
+      };
+      el.onended = () => {
+        if(token !== audioRequestToken) return;
+        audioIsPlaying = false;
+        document.getElementById('ap-play-btn').textContent = '▶';
+        if(audioBtn) audioBtn.textContent = '▶ استمع';
+        document.getElementById('ap-progress-fill').style.width = '100%';
+        if(audioSurahId < 114) setTimeout(() => { if(token === audioRequestToken && !audioIsPlaying) playAudio(audioSurahId + 1); }, 1200);
+      };
+      el.onerror = () => {
+        if(token !== audioRequestToken) return;
+        audioObj = null; el.pause(); tryNextUrl();
+      };
+      try {
+        await el.play();
+        if(token !== audioRequestToken) { el.pause(); return; }
+        audioIsPlaying = true;
+        document.getElementById('ap-play-btn').textContent = '⏸';
+        if(audioBtn) audioBtn.textContent = '⏸ إيقاف';
+      } catch(_) {
+        if(token === audioRequestToken) { audioObj = null; el.pause(); tryNextUrl(); }
+      }
     };
-
     el.onerror = () => {
-      clearTimeout(timeout);
-      el.oncanplay = null;
-      el.onerror = null;
-      tryNextUrl();
+      if(token !== audioRequestToken || settled) return;
+      settled = true; clearTimeout(timeout); tryNextUrl();
     };
-
     el.src = url;
     el.load();
   }
-
-  function attachHandlers() {
-    audioObj.onloadedmetadata = () => {
-      document.getElementById('ap-time-dur').textContent = formatTime(audioObj.duration);
-    };
-    audioObj.ontimeupdate = () => {
-      if(!audioObj || !audioObj.duration) return;
-      const pct = (audioObj.currentTime / audioObj.duration) * 100;
-      document.getElementById('ap-progress-fill').style.width = pct + '%';
-      document.getElementById('ap-time-cur').textContent = formatTime(audioObj.currentTime);
-    };
-    audioObj.onended = () => {
-      audioIsPlaying = false;
-      document.getElementById('ap-play-btn').textContent = '▶';
-      if(audioBtn) audioBtn.textContent = '▶ استمع';
-      document.getElementById('ap-progress-fill').style.width = '100%';
-      if(audioSurahId < 114) {
-        setTimeout(() => { playAudio(audioSurahId + 1); }, 1500);
-      }
-    };
-    audioObj.onerror = () => {
-      // If error occurs mid-play, try next source
-      tryNextUrl();
-    };
-  }
-
   tryNextUrl();
 }
 
 function audioPause() {
-  if(!audioObj) return;
+  if(!audioObj) {
+    audioRequestToken++; audioIsPlaying = false;
+    document.getElementById('ap-play-btn').textContent = '▶';
+    const lb = document.getElementById('qhdr-audio-btn');
+    if(lb) lb.textContent = '▶ استمع';
+    return;
+  }
   audioObj.pause();
   audioIsPlaying = false;
   document.getElementById('ap-play-btn').textContent = '▶';
@@ -8743,8 +8942,9 @@ function audioPause() {
 }
 
 function audioResume() {
-  if(!audioObj) return;
-  audioObj.play();
+  if(!audioObj) { if(qCurrentSurah) playAudio(qCurrentSurah); return; }
+  const token = audioRequestToken;
+  audioObj.play().then(() => { if(token === audioRequestToken) audioIsPlaying = true; }).catch(() => { if(token === audioRequestToken) { audioIsPlaying = false; showToast('تعذر استئناف التلاوة؛ اضغط تشغيل للمحاولة مجدداً'); } });
   audioIsPlaying = true;
   document.getElementById('ap-play-btn').textContent = '⏸';
   const btn = document.getElementById('qhdr-audio-btn');
@@ -8766,6 +8966,7 @@ function audioNext() {
 }
 
 function closeAudio() {
+  audioRequestToken++;
   if(audioObj) { audioObj.pause(); audioObj = null; }
   audioIsPlaying = false;
   audioSurahId = 0;
@@ -8790,6 +8991,7 @@ function formatTime(s) {
 
 // Play single verse audio using everyayah.com with fallbacks
 function playVerseAudio(surahId, verseNum) {
+  const token = ++audioRequestToken;
   const meta = SURAH_META[surahId-1];
   const s3 = String(surahId).padStart(3,'0');
   const v3 = String(verseNum).padStart(3,'0');
@@ -8832,8 +9034,9 @@ function playVerseAudio(surahId, verseNum) {
   audioSurahId = surahId;
 
   function tryNextVerse() {
+    if(token !== audioRequestToken) return;
     if(urlIndex >= urls.length) {
-      showToast('جاري تحميل الآية...');
+      showToast('تعذّر تشغيل الآية منفردة لهذا القارئ؛ تُشغَّل السورة كاملة');
       playAudio(surahId);
       return;
     }
@@ -8841,15 +9044,18 @@ function playVerseAudio(surahId, verseNum) {
     const el = new Audio();
     el.preload = 'auto';
 
+    let verseSettled = false;
     const timeout = setTimeout(() => {
-      el.oncanplay = null; el.onerror = null;
-      el.src = ''; tryNextVerse();
-    }, 6000);
+      if(token !== audioRequestToken || verseSettled) return;
+      verseSettled = true; el.oncanplay = null; el.onerror = null;
+      el.pause(); el.removeAttribute('src'); el.load(); tryNextVerse();
+    }, 10000);
 
-    el.oncanplay = () => {
-      clearTimeout(timeout);
+    el.oncanplay = async () => {
+      if(token !== audioRequestToken || verseSettled) return;
+      verseSettled = true; clearTimeout(timeout);
       audioObj = el;
-      el.play().catch(() => tryNextVerse());
+      try { await el.play(); } catch(_) { if(token === audioRequestToken) { audioObj = null; tryNextVerse(); } return; }
       el.onloadedmetadata = () => {
         document.getElementById('ap-time-dur').textContent = formatTime(el.duration);
       };
@@ -8863,9 +9069,9 @@ function playVerseAudio(surahId, verseNum) {
         audioIsPlaying = false;
         document.getElementById('ap-play-btn').textContent = '▶';
       };
-      el.onerror = () => tryNextVerse();
+      el.onerror = () => { if(token === audioRequestToken) { audioObj = null; tryNextVerse(); } };
     };
-    el.onerror = () => { clearTimeout(timeout); tryNextVerse(); };
+    el.onerror = () => { if(token !== audioRequestToken || verseSettled) return; verseSettled = true; clearTimeout(timeout); tryNextVerse(); };
     el.src = url;
     el.load();
   }
@@ -8875,11 +9081,17 @@ function playVerseAudio(surahId, verseNum) {
 
 // Load saved reciter on init
 (function(){
-  const saved = localStorage.getItem('zadi_reciter');
+  const saved = safeLSGet('zadi_reciter');
   if(saved) {
     const found = RECITERS.find(r=>r.id===saved);
     if(found) audioReciter = found;
   }
+  const homeEmoji = document.getElementById('home-reciter-emoji');
+  const homeName = document.getElementById('home-reciter-name');
+  const playerName = document.getElementById('ap-reader-name');
+  if(homeEmoji) homeEmoji.textContent = audioReciter.emoji;
+  if(homeName) homeName.textContent = audioReciter.name;
+  if(playerName) playerName.textContent = audioReciter.name + ' — ' + audioReciter.style;
 })();
 
 // ==================== السيرة النبوية ====================
@@ -8982,12 +9194,12 @@ function seerahBack() {
 }
 
 function getSeerahBm() {
-  try { return JSON.parse(localStorage.getItem('zadi_seerah_bm') || 'null'); } catch(e) { return null; }
+  try { return JSON.parse(safeLSGet('zadi_seerah_bm') || 'null'); } catch(e) { return null; }
 }
 
 function saveSeerahBm() {
   if (!seerahCurrentId) return;
-  localStorage.setItem('zadi_seerah_bm', JSON.stringify(seerahCurrentId));
+  safeLSSet('zadi_seerah_bm', JSON.stringify(seerahCurrentId));
   updateSeerahBmBar();
   renderSeerahList(seerahActiveFilter);
   updateSeerahSaveBtn(seerahCurrentId);
@@ -10033,7 +10245,7 @@ function loadQuizPage() {
 
 function loadQuizStats() {
   try {
-    const s = JSON.parse(localStorage.getItem('zadi_quiz_stats') || '{}');
+    const s = JSON.parse(safeLSGet('zadi_quiz_stats') || '{}');
     quizState.score = s.score || 0;
     quizState.streak = s.streak || 0;
     quizState.total = s.total || 0;
@@ -10045,7 +10257,7 @@ function loadQuizStats() {
 
 function saveQuizStats() {
   try {
-    localStorage.setItem('zadi_quiz_stats', JSON.stringify({
+    safeLSSet('zadi_quiz_stats', JSON.stringify({
       score: quizState.score, streak: quizState.streak,
       total: quizState.total, bestStreak: quizState.bestStreak,
       usedIds: quizState.usedIds
@@ -10370,6 +10582,236 @@ function quizNext() { nextQuizQuestion(); }
 const BOOKS_META = [];
 const HADITHS_DATA = {};
 
+// ==================== API KEY MANAGER (Claude + Gemini) ====================
+const ZADI_PROVIDER_STORAGE = 'zadi_ai_provider';
+const ZADI_API_KEY_STORAGE = 'zadi_claude_api_key';
+const ZADI_GEMINI_KEY_STORAGE = 'zadi_gemini_api_key';
+
+function getAiProvider() {
+  return safeLSGet(ZADI_PROVIDER_STORAGE) || 'claude';
+}
+
+function setAiProvider(provider) {
+  safeLSSet(ZADI_PROVIDER_STORAGE, provider);
+}
+
+function _apiKeyStorageName(provider) {
+  return provider === 'gemini' ? ZADI_GEMINI_KEY_STORAGE : ZADI_API_KEY_STORAGE;
+}
+
+function getApiKey(provider) {
+  provider = provider || getAiProvider();
+  const name = _apiKeyStorageName(provider);
+  try { return sessionStorage.getItem(name) || safeLSGet(name) || ''; } catch(e) { return ''; }
+}
+
+// remember=true: يُحفظ في localStorage (يبقى بعد إغلاق التطبيق). remember=false: لهذه الجلسة فقط.
+function setApiKey(key, provider, remember) {
+  provider = provider || getAiProvider();
+  const name = _apiKeyStorageName(provider);
+  try {
+    if (remember === false) { sessionStorage.setItem(name, key.trim()); localStorage.removeItem(name); }
+    else { safeLSSet(name, key.trim()); sessionStorage.removeItem(name); }
+  } catch(e) {}
+}
+
+function clearApiKey(provider) {
+  provider = provider || getAiProvider();
+  const name = _apiKeyStorageName(provider);
+  try { localStorage.removeItem(name); sessionStorage.removeItem(name); } catch(e) {}
+}
+
+function showApiKeyModal(onSuccess) {
+  // Remove existing modal if any
+  const existing = document.getElementById('api-key-modal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'api-key-modal';
+  modal.style.cssText = `
+    position:fixed;inset:0;background:rgba(0,0,0,0.75);
+    z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;
+  `;
+  const currentProvider = getAiProvider();
+  modal.innerHTML = `
+    <div style="background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:24px;width:100%;max-width:380px;text-align:right;">
+      <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--gold2);margin-bottom:8px;">🔑 مفتاح الذكاء الاصطناعي</div>
+      <div style="font-size:0.82rem;color:var(--text3);margin-bottom:14px;line-height:1.8;">
+        اختر مزوّد الذكاء الاصطناعي وأدخل مفتاح API الخاص بك. يُرسل المفتاح إلى المزوّد وحده، ويُحفظ نصاً غير مشفّر في تخزين المتصفح على جهازك، فلا تستخدم مفتاحاً غير محدود الصلاحيات أو على جهاز مشترك.
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button id="api-provider-claude" onclick="switchApiProviderInModal('claude')"
+          style="flex:1;background:${currentProvider==='claude'?'var(--gold)':'var(--card2)'};color:${currentProvider==='claude'?'#000':'var(--text2)'};border:1px solid var(--border);border-radius:12px;padding:10px;font-family:var(--font-ar);font-size:0.85rem;font-weight:700;cursor:pointer;">🟣 Claude</button>
+        <button id="api-provider-gemini" onclick="switchApiProviderInModal('gemini')"
+          style="flex:1;background:${currentProvider==='gemini'?'var(--gold)':'var(--card2)'};color:${currentProvider==='gemini'?'#000':'var(--text2)'};border:1px solid var(--border);border-radius:12px;padding:10px;font-family:var(--font-ar);font-size:0.85rem;font-weight:700;cursor:pointer;">🔵 Gemini</button>
+      </div>
+      <div id="api-provider-hint" style="font-size:0.74rem;color:var(--text3);margin-bottom:10px;line-height:1.7;"></div>
+      <input id="api-key-input" type="password" placeholder="" 
+        style="width:100%;box-sizing:border-box;background:var(--card2);border:1.5px solid var(--border);border-radius:12px;padding:12px;font-family:monospace;font-size:0.85rem;color:var(--text);outline:none;margin-bottom:12px;direction:ltr;">
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.76rem;color:var(--text3);margin-bottom:12px;cursor:pointer;">
+        <input type="checkbox" id="api-key-remember" checked> تذكّر المفتاح على هذا الجهاز (أقل أماناً؛ أزل التحديد ليُحذف عند إغلاق التطبيق)
+      </label>
+      <div id="api-key-delete-row" style="margin-bottom:10px;text-align:center;"><a href="#" onclick="clearApiKey(document.getElementById('api-key-modal')._provider);document.getElementById('api-key-input').value='';updateSettingsAIProviderLabel();return false;" style="font-size:0.76rem;color:#e57373;text-decoration:none;">🗑 حذف المفتاح المحفوظ لهذا المزوّد</a></div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="document.getElementById('api-key-modal').remove()" 
+          style="flex:1;background:var(--card2);border:1px solid var(--border);color:var(--text3);border-radius:12px;padding:11px;font-family:var(--font-ar);font-size:0.88rem;cursor:pointer;">إلغاء</button>
+        <button id="api-key-save-btn" onclick="saveApiKeyAndRun()" 
+          style="flex:2;background:linear-gradient(135deg,var(--gold3),var(--gold2));border:none;color:#000;border-radius:12px;padding:11px;font-family:var(--font-ar);font-size:0.88rem;font-weight:700;cursor:pointer;">حفظ والمتابعة</button>
+      </div>
+      <div id="api-key-error" style="display:none;color:#e57373;font-size:0.78rem;margin-top:10px;text-align:center;"></div>
+    </div>`;
+  document.body.appendChild(modal);
+
+  // Store callback
+  modal._onSuccess = onSuccess;
+  modal._provider = currentProvider;
+
+  renderApiKeyModalForProvider(currentProvider);
+
+  // Focus
+  setTimeout(() => document.getElementById('api-key-input')?.focus(), 100);
+}
+
+function switchApiProviderInModal(provider) {
+  const modal = document.getElementById('api-key-modal');
+  if (!modal) return;
+  modal._provider = provider;
+  document.getElementById('api-provider-claude').style.background = provider==='claude' ? 'var(--gold)' : 'var(--card2)';
+  document.getElementById('api-provider-claude').style.color = provider==='claude' ? '#000' : 'var(--text2)';
+  document.getElementById('api-provider-gemini').style.background = provider==='gemini' ? 'var(--gold)' : 'var(--card2)';
+  document.getElementById('api-provider-gemini').style.color = provider==='gemini' ? '#000' : 'var(--text2)';
+  renderApiKeyModalForProvider(provider);
+}
+
+function renderApiKeyModalForProvider(provider) {
+  const hint = document.getElementById('api-provider-hint');
+  const input = document.getElementById('api-key-input');
+  const errorEl = document.getElementById('api-key-error');
+  if (errorEl) errorEl.style.display = 'none';
+  if (provider === 'gemini') {
+    if (hint) hint.innerHTML = `احصل على مفتاح Gemini مجاناً من <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--gold);text-decoration:none;">aistudio.google.com/apikey</a>`;
+    if (input) input.placeholder = 'AIza... أو AQ....';
+  } else {
+    if (hint) hint.innerHTML = `احصل على مفتاح Claude من <a href="https://console.anthropic.com" target="_blank" style="color:var(--gold);text-decoration:none;">console.anthropic.com</a>`;
+    if (input) input.placeholder = 'sk-ant-api03-...';
+  }
+  if (input) input.value = getApiKey(provider);
+}
+
+function saveApiKeyAndRun() {
+  const modal = document.getElementById('api-key-modal');
+  const provider = modal?._provider || getAiProvider();
+  const input = document.getElementById('api-key-input');
+  const key = input ? input.value.trim() : '';
+  const errorEl = document.getElementById('api-key-error');
+
+  if (provider === 'gemini') {
+    if (!key.startsWith('AIza') && !key.startsWith('AQ.')) {
+      if (errorEl) { errorEl.textContent = 'مفتاح Gemini يجب أن يبدأ بـ AIza أو AQ.'; errorEl.style.display = 'block'; }
+      return;
+    }
+  } else {
+    if (!key.startsWith('sk-ant-')) {
+      if (errorEl) { errorEl.textContent = 'مفتاح Claude يجب أن يبدأ بـ sk-ant-'; errorEl.style.display = 'block'; }
+      return;
+    }
+  }
+
+  setAiProvider(provider);
+  const rememberEl = document.getElementById('api-key-remember');
+  setApiKey(key, provider, rememberEl ? rememberEl.checked : true);
+  const cb = modal?._onSuccess;
+  if (modal) modal.remove();
+  updateSettingsAIProviderLabel();
+  if (cb) cb();
+}
+
+function updateSettingsAIProviderLabel() {
+  const sub = document.getElementById('settings-ai-provider-sub');
+  if (!sub) return;
+  const provider = getAiProvider();
+  const hasKey = !!getApiKey(provider);
+  const providerName = provider === 'gemini' ? 'Gemini' : 'Claude';
+  sub.textContent = hasKey ? `المزوّد الحالي: ${providerName} ✓` : 'إدارة مفاتيح Claude أو Gemini';
+}
+
+// Extract first JSON-looking text block from a free-form model response
+function extractJsonText(text) {
+  return (text || '').replace(/```json|```/g, '').trim();
+}
+
+// Central fetch wrapper — routes to Claude or Gemini based on selected provider
+async function claudeApiFetch(prompt, maxTokens = 2000) {
+  const provider = getAiProvider();
+  const apiKey = getApiKey(provider);
+  if (!apiKey) {
+    return new Promise((resolve) => {
+      showApiKeyModal(async () => {
+        const result = await claudeApiFetch(prompt, maxTokens);
+        resolve(result);
+      });
+    });
+  }
+
+  if (provider === 'gemini') return geminiApiFetch(prompt, maxTokens, apiKey);
+  return anthropicApiFetch(prompt, maxTokens, apiKey);
+}
+
+async function anthropicApiFetch(prompt, maxTokens, apiKey) {
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-6',
+      max_tokens: maxTokens,
+      system: 'أنت مساعد يجيب بـJSON فقط بدون أي نص إضافي أو علامات markdown.',
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+
+  if (response.status === 401) {
+    clearApiKey('claude');
+    throw new Error('مفتاح API غير صحيح، يرجى إدخاله مجدداً');
+  }
+
+  const data = await response.json();
+  if (data.error) throw new Error(data.error.message || 'خطأ في API');
+  return data.content?.[0]?.text || '';
+}
+
+async function geminiApiFetch(prompt, maxTokens, apiKey) {
+  const model = 'gemini-2.5-flash';
+  // المفتاح في ترويسة الطلب لا في الرابط (حتى لا يظهر في السجلات والتاريخ)
+  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { maxOutputTokens: maxTokens }
+    })
+  });
+
+  if (response.status === 400 || response.status === 401 || response.status === 403) {
+    const errData = await response.json().catch(() => null);
+    const msg = errData?.error?.message || '';
+    if (/api key|API_KEY_INVALID|permission/i.test(msg) || response.status !== 400) {
+      clearApiKey('gemini');
+      throw new Error('مفتاح Gemini غير صحيح، يرجى إدخاله مجدداً');
+    }
+    throw new Error(msg || 'خطأ في API');
+  }
+
+  const data = await response.json();
+  if (data.error) throw new Error(data.error.message || 'خطأ في API');
+  const parts = data.candidates?.[0]?.content?.parts || [];
+  return parts.map(p => p.text || '').join('') || '';
+}
+
 // فهرس أبواب كتاب الفتن لنعيم بن حماد؛ النص الكامل عبر مصادر القراءة المرتبطة.
 // دفعة محلية تجريبية: شاهدان من الباب الأول، محفوظان منفصلين لاختلاف اللفظ/الإسناد.
 // المصدر النصي: أرشيف الإسلام، تحقيق سمير أمين الزهيري، الموضعان ص 72 و74 من ترقيم الموقع.
@@ -10458,7 +10900,7 @@ let bkState = {
   currentBook: null,
   currentChapter: null,
   loadedHadiths: [],
-  savedHadiths: JSON.parse(localStorage.getItem('zadi_hadith_saved') || '[]'),
+  savedHadiths: safeLSParse('zadi_hadith_saved', [], isArr),
   activeTab: 'chapters',
   searchResults: null,
   hadithPage: 0,
@@ -10466,7 +10908,7 @@ let bkState = {
 };
 
 function saveBkState() {
-  localStorage.setItem('zadi_hadith_saved', JSON.stringify(bkState.savedHadiths));
+  safeLSSet('zadi_hadith_saved', JSON.stringify(bkState.savedHadiths));
 }
 
 function loadBooksPage() {
@@ -10772,7 +11214,76 @@ function booksGoChapters() {
   bkSwitchTab(bkState.activeTab);
 }
 
-// Override renderHadithsList: عرض أحاديث الباب المخزّنة
+// ===== AI Hadith Loader =====
+let bkAiLoading = false;
+
+async function bkLoadAIHadiths(chapId) {
+  if (bkAiLoading) return;
+  bkAiLoading = true;
+
+  const book = bkState.currentBook;
+  const chap = book.chapters.find(c => c.id === chapId);
+  const btn = document.getElementById('bk-ai-load-btn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري تحميل الأحاديث...'; }
+
+  const existing = (HADITHS_DATA[chapId] || []).map(h => h.text.slice(0,60)).join(' | ');
+  const prompt = `أنت محدّث إسلامي متخصص. اذكر 5 أحاديث صحيحة من ${book.name} في "${chap.name}".
+
+تجنّب تكرار هذه الأحاديث: ${existing.slice(0,400)}
+
+أجب بـJSON فقط بدون أي نص إضافي أو backticks:
+[
+  {
+    "num": 1,
+    "isnad": "عَنْ [الصحابي] رَضِيَ اللَّهُ عَنْهُ [صيغة الرواية]:",
+    "text": "نص الحديث كاملاً بالشكل",
+    "ref": "${book.id === 'bukhari' ? 'البخاري' : 'مسلم'} (رقم الحديث)",
+    "grade": "صحيح"
+  }
+]
+
+اشتراطات:
+- أحاديث صحيحة فعلية من الكتاب المحدد
+- الأسانيد كاملة بصيغة المحدثين
+- أرقام الأحاديث دقيقة قدر الإمكان
+- النصوص بالشكل الكامل`;
+
+  try {
+    const rawText = await claudeApiFetch(prompt);
+    const clean = rawText.replace(/```json|```/g,'').trim();
+    const hadiths = JSON.parse(clean);
+
+    if (!HADITHS_DATA[chapId]) HADITHS_DATA[chapId] = [];
+    const startNum = (HADITHS_DATA[chapId].length || 0) + 1;
+    const prefix = book.id === 'bukhari' ? 'bai' : 'mai';
+    const added = hadiths.map((h, i) => ({
+      id: `${prefix}-${chapId}-${Date.now()}-${i}`,
+      num: startNum + i,
+      isnad: h.isnad,
+      text: h.text,
+      ref: h.ref,
+      grade: h.grade || 'صحيح',
+      ai: true
+    }));
+    HADITHS_DATA[chapId].push(...added);
+
+    // Re-render
+    const el = document.getElementById('bk-hadiths-list');
+    el.innerHTML += added.map(h => renderHadithCard(h)).join('');
+    document.getElementById('bk-chapter-count').textContent =
+      `${chap.count} حديث • محمّل: ${HADITHS_DATA[chapId].length} (${added.length} جديد ✨)`;
+
+    if (btn) { btn.disabled = false; btn.textContent = 'المزيد من الأحاديث'; }
+  } catch(e) {
+    if (btn) { btn.disabled = false; btn.textContent = '❌ فشل التحميل — أعد المحاولة'; }
+    setTimeout(() => {
+      if (btn) btn.textContent = 'المزيد من الأحاديث';
+    }, 2500);
+  }
+  bkAiLoading = false;
+}
+
+// Override renderHadithsList to always show AI load button
 const _origRenderHadithsList = renderHadithsList;
 window.renderHadithsList = function(chapId) {
   const hadiths = HADITHS_DATA[chapId] || [];
@@ -10783,15 +11294,23 @@ window.renderHadithsList = function(chapId) {
   if (hadiths.length === 0) {
     html = `<div style="text-align:center;padding:24px 16px;">
       <div style="font-size:2rem;margin-bottom:10px;">📜</div>
-      <div style="color:var(--text2);font-size:0.88rem;">لا توجد أحاديث في هذا الباب حالياً</div>
+      <div style="color:var(--text2);font-size:0.88rem;margin-bottom:6px;">لم يُحمَّل محتوى هذا الباب بعد</div>
+      <div style="font-size:0.75rem;color:var(--text3);">استخدم الذكاء الاصطناعي لتحميل أحاديث هذا الباب</div>
     </div>`;
   } else {
     html = hadiths.map(h => renderHadithCard(h)).join('');
   }
   el.innerHTML = html;
 
+  // Always show AI load button
   const lm = document.getElementById('bk-load-more');
-  if (lm) { lm.style.display = 'none'; lm.innerHTML = ''; }
+  if (lm) {
+    lm.style.display = '';
+    lm.innerHTML = `<button id="bk-ai-load-btn" onclick="bkLoadAIHadiths('${chapId}')"
+      style="width:100%;background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(76,175,114,0.1));border:1.5px solid rgba(201,168,76,0.4);color:var(--gold2);border-radius:14px;padding:13px;font-family:var(--font-ar);font-size:0.92rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+      <span style="font-size:1.1rem;">✨</span> المزيد من الأحاديث
+    </button>`;
+  }
 };
 
 // Trigger on first open
